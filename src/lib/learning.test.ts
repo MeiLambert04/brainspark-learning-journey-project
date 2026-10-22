@@ -5,12 +5,12 @@ import { moneyBasics } from "@/content/modules/money-basics";
 describe("quiz scoring", () => {
   it("passes at 3 of 5 correct", () => {
     const q = moneyBasics.quiz;
-    const r = scoreQuiz(q, [q[0].answer, q[1].answer, q[2].answer, null, null]);
+    const r = scoreQuiz(q, [q[0]!.answer, q[1]!.answer, q[2]!.answer, null, null]);
     expect(r).toEqual({ correct: 3, total: 5, passed: true });
   });
   it("fails at 2 of 5", () => {
     const q = moneyBasics.quiz;
-    expect(scoreQuiz(q, [q[0].answer, q[1].answer, null, null, null]).passed).toBe(false);
+    expect(scoreQuiz(q, [q[0]!.answer, q[1]!.answer, null, null, null]).passed).toBe(false);
   });
 });
 

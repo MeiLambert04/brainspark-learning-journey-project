@@ -16,7 +16,7 @@ export const Route = createFileRoute("/learn/$module/$step")({
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: loaderData ? `${STEP_LABELS[loaderData.step]?.en} · ${loaderData.title} — BrainSpark` : "BrainSpark" },
+      { title: loaderData ? `${STEP_LABELS[loaderData.step as StepId]?.en} · ${loaderData.title} — BrainSpark` : "BrainSpark" },
       { name: "description", content: "An interactive BrainSpark learning step." },
       { property: "og:title", content: loaderData?.title ?? "BrainSpark" },
       { property: "og:description", content: "An interactive BrainSpark learning step." },

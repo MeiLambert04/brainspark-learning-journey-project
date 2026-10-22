@@ -47,7 +47,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   }, [state, hydrated]);
 
   useEffect(() => {
-    document.documentElement.dataset.band = bandForGrade(state.grade);
+    document.documentElement.dataset["band"] = bandForGrade(state.grade);
     document.documentElement.lang = state.lang;
   }, [state.grade, state.lang]);
 

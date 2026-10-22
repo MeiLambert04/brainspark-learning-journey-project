@@ -15,7 +15,7 @@ const ghostBtn = "rounded-full border-2 border-border px-5 py-3 font-bold";
 export function LessonStep({ m, onDone }: StepProps) {
   const { t } = useProgress();
   const [i, setI] = useState(0);
-  const card = m.lesson[i];
+  const card = m.lesson[i]!;
   const last = i === m.lesson.length - 1;
   return (
     <div>
@@ -39,7 +39,7 @@ export function LessonStep({ m, onDone }: StepProps) {
 
 export function PracticeStep({ m, onDone }: StepProps) {
   const [i, setI] = useState(0);
-  const q = m.practice[i];
+  const q = m.practice[i]!;
   return (
     <div>
       <p className="mb-3 text-sm font-bold text-muted-foreground">{i + 1} / {m.practice.length}</p>
