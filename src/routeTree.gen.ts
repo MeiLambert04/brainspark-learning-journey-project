@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as GradesRouteImport } from './routes/grades'
+import { Route as RoadmapRouteImport } from './routes/roadmap'
+import { Route as CategoriesCategoryRouteImport } from './routes/categories.$category'
+import { Route as LearnModuleIndexRouteImport } from './routes/learn.$module.index'
+import { Route as LearnModuleStepRouteImport } from './routes/learn.$module.$step'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GradesRoute = GradesRouteImport.update({
+  id: '/grades',
+  path: '/grades',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoadmapRoute = RoadmapRouteImport.update({
+  id: '/roadmap',
+  path: '/roadmap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriesCategoryRoute = CategoriesCategoryRouteImport.update({
+  id: '/categories/$category',
+  path: '/categories/$category',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnModuleIndexRoute = LearnModuleIndexRouteImport.update({
+  id: '/learn/$module/',
+  path: '/learn/$module/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnModuleStepRoute = LearnModuleStepRouteImport.update({
+  id: '/learn/$module/$step',
+  path: '/learn/$module/$step',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/grades': typeof GradesRoute
+  '/roadmap': typeof RoadmapRoute
+  '/categories/$category': typeof CategoriesCategoryRoute
+  '/learn/$module/$step': typeof LearnModuleStepRoute
+  '/learn/$module/': typeof LearnModuleIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/grades': typeof GradesRoute
+  '/roadmap': typeof RoadmapRoute
+  '/categories/$category': typeof CategoriesCategoryRoute
+  '/learn/$module/$step': typeof LearnModuleStepRoute
+  '/learn/$module': typeof LearnModuleIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/grades': typeof GradesRoute
+  '/roadmap': typeof RoadmapRoute
+  '/categories/$category': typeof CategoriesCategoryRoute
+  '/learn/$module/$step': typeof LearnModuleStepRoute
+  '/learn/$module/': typeof LearnModuleIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/grades'
+    | '/roadmap'
+    | '/categories/$category'
+    | '/learn/$module/$step'
+    | '/learn/$module/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/grades'
+    | '/roadmap'
+    | '/categories/$category'
+    | '/learn/$module/$step'
+    | '/learn/$module'
+  id:
+    | '__root__'
+    | '/'
+    | '/dashboard'
+    | '/grades'
+    | '/roadmap'
+    | '/categories/$category'
+    | '/learn/$module/$step'
+    | '/learn/$module/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DashboardRoute: typeof DashboardRoute
+  GradesRoute: typeof GradesRoute
+  RoadmapRoute: typeof RoadmapRoute
+  CategoriesCategoryRoute: typeof CategoriesCategoryRoute
+  LearnModuleStepRoute: typeof LearnModuleStepRoute
+  LearnModuleIndexRoute: typeof LearnModuleIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/grades': {
+      id: '/grades'
+      path: '/grades'
+      fullPath: '/grades'
+      preLoaderRoute: typeof GradesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roadmap': {
+      id: '/roadmap'
+      path: '/roadmap'
+      fullPath: '/roadmap'
+      preLoaderRoute: typeof RoadmapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categories/$category': {
+      id: '/categories/$category'
+      path: '/categories/$category'
+      fullPath: '/categories/$category'
+      preLoaderRoute: typeof CategoriesCategoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/$module/': {
+      id: '/learn/$module/'
+      path: '/learn/$module'
+      fullPath: '/learn/$module/'
+      preLoaderRoute: typeof LearnModuleIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/$module/$step': {
+      id: '/learn/$module/$step'
+      path: '/learn/$module/$step'
+      fullPath: '/learn/$module/$step'
+      preLoaderRoute: typeof LearnModuleStepRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DashboardRoute: DashboardRoute,
+  GradesRoute: GradesRoute,
+  RoadmapRoute: RoadmapRoute,
+  CategoriesCategoryRoute: CategoriesCategoryRoute,
+  LearnModuleStepRoute: LearnModuleStepRoute,
+  LearnModuleIndexRoute: LearnModuleIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
