@@ -1,4 +1,4 @@
-import type { L } from "@/content/types";
+import type { L, StepId } from "@/content/types";
 
 export const UI = {
   tagline: { en: "Learn how the world works. Discover what you can do with it.", es: "Aprende cómo funciona el mundo. Descubre lo que puedes hacer con él." },
@@ -36,7 +36,7 @@ export const UI = {
   allGrades: { en: "Your grade changes how BrainSpark looks and which lessons we suggest.", es: "Tu grado cambia cómo se ve BrainSpark y qué lecciones sugerimos." },
 } satisfies Record<string, L>;
 
-export const STEP_LABELS: Record<string, L> = {
+export const STEP_LABELS: Record<StepId, L> = {
   lesson: { en: "Lesson", es: "Lección" },
   practice: { en: "Practice", es: "Práctica" },
   quiz: { en: "Quiz", es: "Prueba" },

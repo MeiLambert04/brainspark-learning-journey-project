@@ -9,3 +9,4 @@
 - [ ] Tests for scoring/game/progress
 - [ ] English + Spanish switch for all text and the sample lesson
 - [ ] Check navigation, grade selector, lesson, mobile layout
+- [ ] Calmer, more natural look (softer colors, less motion)
