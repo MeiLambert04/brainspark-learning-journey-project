@@ -1,0 +1,140 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Minus, Plus } from "lucide-react";
+import { MODULES } from "@/content/modules";
+import { CATEGORIES } from "@/content/categories";
+import { GRADES } from "@/content/grades";
+import { useProgress } from "@/lib/progress";
+import { STEP_LABELS, UI } from "@/lib/i18n";
+import { moduleProgress, nextStep } from "@/lib/learning";
+
+export const Route = createFileRoute("/dashboard")({
+  head: () => ({
+    meta: [
+      { title: "My progress — BrainSpark" },
+      { name: "description", content: "See completed activities, skills practiced, weekly goals and next steps." },
+      { property: "og:title", content: "My progress — BrainSpark" },
+      { property: "og:description", content: "Track your BrainSpark learning journey." },
+    ],
+  }),
+  component: Dashboard,
+});
+
+function weekCount(activity: { at: string }[]) {
+  const weekAgo = Date.now() - 7 * 864e5;
+  return activity.filter((a) => new Date(a.at).getTime() > weekAgo).length;
+}
+
+function Dashboard() {
+  const { t, lang, grade, modules, activity, weeklyGoal, setWeeklyGoal, reset, hydrated } = useProgress();
+  const g = GRADES.find((x) => x.id === grade);
+  const thisWeek = hydrated ? weekCount(activity) : 0;
+  const pct = Math.min(100, Math.round((thisWeek / weeklyGoal) * 100));
+  const skills = MODULES.filter((m) => (modules[m.id]?.done.length ?? 0) > 0).flatMap((m) => m.skills);
+  const R = 52, C = 2 * Math.PI * R;
+  const nextLive = CATEGORIES.filter((c) => c.status === "soon").slice(0, 2);
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-10">
+      <h1 className="text-4xl font-bold sm:text-5xl">{t(UI.progress)}</h1>
+      <p className="mt-2 text-muted-foreground">{g ? t(g.label) : <Link to="/grades" className="font-bold text-primary underline">{t(UI.pickGrade)}</Link>}</p>
+
+      <div className="mt-8 grid gap-4 lg:grid-cols-3">
+        <section className="rounded-3xl border border-border bg-card p-6 shadow-soft">
+          <h2 className="text-xl font-bold">{t({ en: "Weekly goal", es: "Meta semanal" })}</h2>
+          <div className="mt-4 flex items-center gap-6">
+            <svg viewBox="0 0 120 120" className="size-32 -rotate-90" aria-label={`${thisWeek}/${weeklyGoal}`}>
+              <circle cx="60" cy="60" r={R} className="fill-none stroke-muted" strokeWidth="12" />
+              <circle cx="60" cy="60" r={R} className="fill-none stroke-primary transition-all duration-700" strokeWidth="12" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C - (C * pct) / 100} />
+            </svg>
+            <div>
+              <p className="font-display text-4xl font-bold">{thisWeek}<span className="text-xl text-muted-foreground">/{weeklyGoal}</span></p>
+              <p className="text-sm text-muted-foreground">{t({ en: "activities this week", es: "actividades esta semana" })}</p>
+              <div className="mt-3 flex items-center gap-2">
+                <button aria-label="−" onClick={() => setWeeklyGoal(Math.max(1, weeklyGoal - 1))} className="grid size-8 place-items-center rounded-full border border-border"><Minus className="size-4" /></button>
+                <button aria-label="+" onClick={() => setWeeklyGoal(Math.min(30, weeklyGoal + 1))} className="grid size-8 place-items-center rounded-full border border-border"><Plus className="size-4" /></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="rounded-3xl border border-border bg-card p-6 shadow-soft">
+          <h2 className="text-xl font-bold">{t({ en: "Skills practiced", es: "Habilidades practicadas" })}</h2>
+          {skills.length ? (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {skills.map((s) => <span key={s.en} className="rounded-full bg-success/15 px-3 py-1.5 text-sm font-bold text-success">★ {t(s)}</span>)}
+            </div>
+          ) : (
+            <p className="mt-4 text-sm text-muted-foreground">{t({ en: "Finish a step to earn your first skill.", es: "Termina un paso para ganar tu primera habilidad." })}</p>
+          )}
+        </section>
+
+        <section className="rounded-3xl bg-secondary p-6 text-secondary-foreground shadow-soft">
+          <h2 className="text-xl font-bold">{t({ en: "Next steps", es: "Siguientes pasos" })}</h2>
+          <ul className="mt-4 space-y-3">
+            {MODULES.map((m) => {
+              const n = nextStep(modules[m.id]?.done ?? []);
+              return (
+                <li key={m.id}>
+                  {n ? (
+                    <Link to="/learn/$module/$step" params={{ module: m.id, step: n }} className="flex items-center justify-between gap-2 rounded-2xl bg-card/15 p-3 font-bold hover:bg-card/25">
+                      <span>{t(STEP_LABELS[n])} · {t(m.title)}</span><ArrowRight className="size-4 shrink-0" />
+                    </Link>
+                  ) : (
+                    <p className="rounded-2xl bg-card/15 p-3 font-bold">✓ {t(m.title)}</p>
+                  )}
+                </li>
+              );
+            })}
+            {nextLive.map((c) => (
+              <li key={c.slug} className="rounded-2xl border border-dashed border-current/30 p-3 text-sm opacity-80">{t(c.title)} · {t(UI.soon)}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <section className="mt-4 grid gap-4 lg:grid-cols-2">
+        <div className="rounded-3xl border border-border bg-card p-6 shadow-soft">
+          <h2 className="text-xl font-bold">{t({ en: "Journeys", es: "Recorridos" })}</h2>
+          {MODULES.map((m) => {
+            const p = moduleProgress(modules[m.id]?.done ?? []);
+            return (
+              <div key={m.id} className="mt-4">
+                <div className="flex justify-between text-sm font-bold"><span>{t(m.title)}</span><span>{p.percent}%</span></div>
+                <div className="mt-2 h-3 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary transition-all" style={{ width: `${p.percent}%` }} /></div>
+                {modules[m.id]?.quizScore != null && <p className="mt-2 text-sm text-muted-foreground">🧠 Quiz: {modules[m.id]!.quizScore}/{m.quiz.length}</p>}
+              </div>
+            );
+          })}
+        </div>
+        <div className="rounded-3xl border border-border bg-card p-6 shadow-soft">
+          <h2 className="text-xl font-bold">{t({ en: "Completed activities", es: "Actividades completadas" })}</h2>
+          {activity.length ? (
+            <ul className="mt-4 max-h-64 space-y-2 overflow-y-auto">
+              {activity.map((a, i) => {
+                const m = MODULES.find((x) => x.id === a.moduleId);
+                return (
+                  <li key={i} className="flex justify-between gap-2 rounded-xl bg-muted/60 px-3 py-2 text-sm">
+                    <span className="font-semibold">{t(STEP_LABELS[a.step])} · {m ? t(m.title) : a.moduleId}</span>
+                    <span className="shrink-0 text-muted-foreground">{new Date(a.at).toLocaleDateString(lang === "es" ? "es" : "en", { month: "short", day: "numeric" })}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p className="mt-4 text-sm text-muted-foreground">{t({ en: "Nothing yet — start your first journey!", es: "Aún nada — ¡empieza tu primer recorrido!" })}</p>
+          )}
+        </div>
+      </section>
+
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm text-muted-foreground">🔒 {t(UI.privacy)}</p>
+        <button
+          onClick={() => { if (confirm(t({ en: "Erase all progress on this device?", es: "¿Borrar todo el progreso en este dispositivo?" }))) reset(); }}
+          className="rounded-full border-2 border-destructive/40 px-5 py-2.5 text-sm font-bold text-destructive"
+        >
+          {t(UI.reset)}
+        </button>
+      </div>
+    </div>
+  );
+}
