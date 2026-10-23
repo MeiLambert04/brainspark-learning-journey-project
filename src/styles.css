@@ -117,10 +117,10 @@
 /* K-2 Sprout: bigger, rounder, brighter */
 [data-band="sprout"] {
   --radius: 1.6rem;
-  --background: oklch(0.985 0.018 95);
-  --primary: oklch(0.62 0.11 50);
-  --secondary: oklch(0.58 0.08 165);
-  --accent: oklch(0.93 0.05 95);
+  --background: oklch(0.985 0.01 260);
+  --primary: oklch(0.42 0.11 268);
+  --secondary: oklch(0.7 0.11 185);
+  --accent: oklch(0.94 0.03 260);
   font-size: 17.5px;
 }
 
