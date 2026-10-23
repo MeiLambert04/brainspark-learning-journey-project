@@ -43,9 +43,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-30 border-b border-border/60 bg-background/85 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
           <Link to="/" className="flex items-center gap-2">
-            <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground shadow-pop">
-              <Zap className="size-5" fill="currentColor" />
-            </span>
+            <img src={logoIcon.url} alt="BrainSpark logo" className="size-9 object-contain" width={36} height={36} />
             <span className="font-display text-xl font-bold">BrainSpark</span>
           </Link>
           <nav className="hidden items-center gap-1 md:flex">
