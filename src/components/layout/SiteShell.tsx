@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { BarChart3, GraduationCap, Home, Map, Zap } from "lucide-react";
+import { BarChart3, GraduationCap, Home, Map } from "lucide-react";
 import type { ReactNode } from "react";
 import { useProgress } from "@/lib/progress";
 import { UI } from "@/lib/i18n";
 import { GRADES } from "@/content/grades";
 import { cn } from "@/lib/utils";
+import logoIcon from "@/assets/brainspark-icon.png.asset.json";
 
 const NAV = [
   { to: "/", label: UI.home, icon: Home },
