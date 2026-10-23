@@ -101,13 +101,12 @@ function Index() {
           <h2 className="text-3xl font-bold sm:text-4xl">{t(UI.nineWorlds)}</h2>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {CATEGORIES.map((c, i) => (
+          {CATEGORIES.map((c) => (
             <Link
               key={c.slug}
               to="/categories/$category"
               params={{ category: c.slug }}
-              className="card-lift animate-pop group relative flex flex-col gap-4 overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-soft"
-              style={{ animationDelay: `${i * 50}ms` }}
+              className="card-lift group relative flex flex-col gap-4 overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-soft"
             >
               <div className="flex items-start justify-between">
                 <span className={`grid size-14 place-items-center rounded-2xl ${c.tone.soft} ${c.tone.text}`}>
