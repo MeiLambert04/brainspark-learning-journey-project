@@ -69,13 +69,12 @@ function Index() {
             </div>
           </div>
           <div className="relative">
-            <div className="absolute -inset-4 rounded-[2.5rem] bg-sun/30 blur-2xl" aria-hidden />
             <img
               src={hero}
               width={1280}
               height={1024}
               alt="Two students exploring floating ideas: a rocket, a plant, a coin and a lightbulb"
-              className="animate-float relative rounded-[2rem] shadow-pop"
+              className="rounded-[2rem] shadow-soft"
             />
           </div>
         </div>
