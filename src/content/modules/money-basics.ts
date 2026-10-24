@@ -1,6 +1,6 @@
 import type { LearningModule } from "../types";
 
-export const moneyBasics: LearningModule = {
+export const moneyBasics = {
   id: "money-basics",
   category: "money-bitcoin",
   bands: ["explorer"],
@@ -47,4 +47,4 @@ export const moneyBasics: LearningModule = {
     { en: "What is one need and one want in your own life?", es: "¿Cuál es una necesidad y un deseo en tu vida?" },
     { en: "How would you explain a budget to a friend?", es: "¿Cómo le explicarías un presupuesto a un amigo?" },
   ],
-};
+} satisfies LearningModule;

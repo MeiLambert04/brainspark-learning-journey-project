@@ -105,8 +105,29 @@ export function QuizStep({ m, onDone }: StepProps) {
 }
 
 export function GameStep({ m, onDone }: StepProps) {
+  if (m.game.type === "challenge") {
+    return <ChallengeStep m={m} onDone={onDone} questions={m.game.questions} />;
+  }
+  return <BudgetStep m={m} onDone={onDone} game={m.game} />;
+}
+
+function ChallengeStep({ m, onDone, questions }: StepProps & { questions: LearningModule["practice"] }) {
   const { t } = useProgress();
-  const { budget, items, intro } = m.game;
+  const [i, setI] = useState(0);
+  const question = questions[i];
+  if (!question) return null;
+  return (
+    <div>
+      <p className="mb-4 text-muted-foreground">{t(m.game.intro)}</p>
+      <p className="mb-3 text-sm font-bold">{i + 1} / {questions.length}</p>
+      <PracticeQuestion key={question.id} q={question} onCorrect={() => i === questions.length - 1 ? onDone() : setI(i + 1)} />
+    </div>
+  );
+}
+
+function BudgetStep({ onDone, game }: StepProps & { game: Extract<LearningModule["game"], { type: "budget-builder" }> }) {
+  const { t } = useProgress();
+  const { budget, items, intro } = game;
   const [picked, setPicked] = useState<string[]>([]);
   const [checked, setChecked] = useState(false);
   const r = evaluateBudget(items, picked, budget);
