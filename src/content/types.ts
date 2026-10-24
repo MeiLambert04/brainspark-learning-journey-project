@@ -34,13 +34,14 @@ export type LearningModule = {
   id: string;
   category: string;
   bands: BandId[];
+  grades?: GradeId[];
   title: L;
   summary: L;
   skills: L[];
   lesson: { emoji: string; title: L; body: L }[];
   practice: ChoiceQuestion[];
   quiz: ChoiceQuestion[];
-  game: { type: "budget-builder"; budget: number; items: BudgetItem[]; intro: L };
+  game: { type: "budget-builder"; budget: number; items: BudgetItem[]; intro: L } | { type: "challenge"; intro: L; questions: ChoiceQuestion[] };
   reflection: L[];
 };
 
