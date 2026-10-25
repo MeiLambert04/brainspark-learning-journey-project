@@ -47,7 +47,7 @@ export function numQ(prompt: L, answer: number, seed: number, explain: L, extras
   const wrong = [...new Set(pool)]
     .filter((x) => Number.isFinite(x) && x !== answer && (allowNegative || x >= 0))
     .slice(0, 2)
-    .map(String);
+    .map((x) => l(String(x), String(x)));
   return mc(prompt, l(String(answer), String(answer)), wrong, explain, seed);
 }
 
