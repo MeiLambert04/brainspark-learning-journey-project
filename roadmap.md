@@ -11,5 +11,8 @@
 - [x] Check navigation, grade selector, lesson, mobile layout
 - [x] Calmer, more natural look (softer colors, less motion)
 - [ ] Place approved illustration and dark-blue homepage
-- [ ] Add bilingual lessons and quizzes for each grade K–12
+- [ ] Full-year School curriculum: 36 weeks × 5 lessons per grade K–12, each grade with its own theme
+- [ ] Kindergarten lessons made playful (counting blocks, shapes, patterns)
+- [ ] School category page shows the year plan grouped by week
+- [ ] Add tests for the generated curriculum
 - [ ] Verify new journeys and phone, tablet, desktop layouts
