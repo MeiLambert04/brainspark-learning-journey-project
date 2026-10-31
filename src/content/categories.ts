@@ -2,7 +2,7 @@ import type { Category } from "./types";
 
 export const CATEGORIES: Category[] = [
   {
-    slug: "school", icon: "BookOpen", status: "soon",
+    slug: "school", icon: "BookOpen", status: "live",
     title: { en: "School", es: "Escuela" }, line: { en: "Learn and practice.", es: "Aprende y practica." },
     description: { en: "Math, science, English and more — lessons that grow with your grade.", es: "Matemáticas, ciencias, inglés y más — lecciones que crecen contigo." },
     tone: { bg: "bg-cat-1", text: "text-cat-1", soft: "bg-cat-1/12" }, moduleIds: [],
