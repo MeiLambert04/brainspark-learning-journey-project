@@ -130,7 +130,7 @@ export function buildYear(plan: GradePlan): LearningModule[] {
   const band = bandForGrade(plan.grade);
   const mods: LearningModule[] = [];
   for (let week = 1; week <= WEEKS_PER_YEAR; week++) {
-    const ui = Math.min(Math.floor((week - 1) / WEEKS_PER_UNIT), plan.units.length - 1);
+    const ui = Math.floor((week - 1) / WEEKS_PER_UNIT) % plan.units.length;
     const unit = plan.units[ui]!;
     const prev = plan.units[(ui - 1 + plan.units.length) % plan.units.length]!;
     for (let day = 1; day <= 5; day++) mods.push(buildModule(plan, unit, prev, week, day, band));

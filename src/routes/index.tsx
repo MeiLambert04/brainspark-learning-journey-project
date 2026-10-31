@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Lightbulb, MessageCircleQuestion, Hand, Globe2 } from "lucide-react";
-import hero from "@/assets/hero.jpg";
+import heroAsset from "@/assets/hero-home.png.asset.json";
+const hero = heroAsset.url;
 import { CATEGORIES } from "@/content/categories";
 import { GRADES } from "@/content/grades";
 import { useProgress } from "@/lib/progress";
