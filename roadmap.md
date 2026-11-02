@@ -14,5 +14,6 @@
 - [x] Full-year School curriculum: 36 weeks × 5 lessons per grade K–12, each grade with its own theme
 - [x] Kindergarten lessons made playful (counting blocks, shapes, patterns)
 - [x] School category page shows the year plan grouped by week
-- [ ] Add tests for the generated curriculum
+- [x] Add tests for the generated curriculum
 - [x] Verify new journeys and phone, tablet, desktop layouts
+- [x] Lessons get harder through the year (Levels 1–3)
