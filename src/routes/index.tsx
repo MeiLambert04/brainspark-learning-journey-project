@@ -53,7 +53,7 @@ function Index() {
               <Link
                 to={grade ? "/learn/$module" : "/grades"}
                 params={{ module: "money-basics" }}
-                className="inline-flex items-center gap-2 rounded-full bg-spark px-7 py-4 text-base font-extrabold text-foreground shadow-pop transition-transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-full bg-sun px-7 py-4 text-base font-extrabold text-foreground shadow-pop transition-transform hover:-translate-y-0.5"
               >
                 {t(UI.start)} <ArrowRight className="size-5" />
               </Link>
