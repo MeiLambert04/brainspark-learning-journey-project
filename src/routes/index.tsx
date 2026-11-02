@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Lightbulb, MessageCircleQuestion, Hand, Globe2 } from "lucide-react";
-import heroAsset from "@/assets/hero-home.png.asset.json";
+import heroAsset from "@/assets/brainspark-kids-golden.jpg.asset.json";
 const hero = heroAsset.url;
 import { CATEGORIES } from "@/content/categories";
 import { GRADES } from "@/content/grades";
@@ -38,8 +38,8 @@ function Index() {
 
   return (
     <>
-      <section className="relative overflow-hidden">
-        <div className="dot-grid absolute inset-0 opacity-60" aria-hidden />
+      <section className="relative overflow-hidden bg-primary text-primary-foreground">
+        <div className="dot-grid absolute inset-0 opacity-10" aria-hidden />
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 md:grid-cols-[1.05fr_1fr] md:py-20">
           <div className="animate-pop">
             <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">
@@ -48,23 +48,23 @@ function Index() {
             <h1 className="mt-5 text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
               {t(UI.tagline)}
             </h1>
-            <p className="mt-5 max-w-lg text-lg text-muted-foreground">{t(UI.intro)}</p>
+            <p className="mt-5 max-w-lg text-lg opacity-85">{t(UI.intro)}</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 to={grade ? "/learn/$module" : "/grades"}
                 params={{ module: "money-basics" }}
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 text-base font-extrabold text-primary-foreground shadow-pop transition-transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-full bg-sun px-7 py-4 text-base font-extrabold text-foreground shadow-pop transition-transform hover:-translate-y-0.5"
               >
                 {t(UI.start)} <ArrowRight className="size-5" />
               </Link>
-              <Link to="/grades" className="rounded-full border-2 border-border px-5 py-3.5 text-sm font-bold hover:border-primary">
+              <Link to="/grades" className="rounded-full border-2 border-primary-foreground/40 px-5 py-3.5 text-sm font-bold hover:border-primary-foreground">
                 {g ? `${t(g.label)} · ${t(UI.changeGrade)}` : t(UI.pickGrade)}
               </Link>
             </div>
             <div className="mt-8 flex flex-wrap gap-2">
               {PILLARS.map((p) => (
-                <span key={p.l.en} className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5 text-sm font-semibold shadow-soft">
-                  <p.icon className="size-4 text-primary" /> {t(p.l)}
+                <span key={p.l.en} className="inline-flex items-center gap-1.5 rounded-full bg-primary-foreground/10 px-3 py-1.5 text-sm font-semibold">
+                  <p.icon className="size-4" /> {t(p.l)}
                 </span>
               ))}
             </div>
@@ -72,9 +72,9 @@ function Index() {
           <div className="relative">
             <img
               src={hero}
-              width={1280}
-              height={1024}
-              alt="Two students exploring floating ideas: a rocket, a plant, a coin and a lightbulb"
+              width={832}
+              height={692}
+              alt="Two kids looking up at the BrainSpark logo with a rocket, planet, plant and Bitcoin coin on a golden background"
               className="rounded-[2rem] shadow-soft"
             />
           </div>
