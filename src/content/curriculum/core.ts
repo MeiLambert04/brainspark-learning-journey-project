@@ -89,6 +89,19 @@ const THINK: Record<BandId, L> = {
   pro: l("Work the example on paper first, then check your reasoning — not just the final answer.", "Resuelve el ejemplo en papel primero y revisa tu razonamiento, no solo el resultado final."),
 };
 
+/** Difficulty level 1–3: each third of the year is harder than the last. */
+export function levelFor(week: number): 1 | 2 | 3 {
+  return week <= 12 ? 1 : week <= 24 ? 2 : 3;
+}
+
+/** The day's "spark number" grows through the year and through the week, so lessons get harder. */
+export function sparkFor(band: BandId, week: number, day: number, seed: number): number {
+  const max = band === "sprout" ? 9 : band === "explorer" ? 14 : 20;
+  const progress = ((week - 1) * 5 + (day - 1)) / (WEEKS_PER_YEAR * 5 - 1); // 0 → 1
+  const lo = Math.round(2 + progress * (max - 4));
+  return v(seed + 5, lo, Math.min(max, lo + 2));
+}
+
 function hash(grade: GradeId, week: number, day: number): number {
   return week * 31 + day * 7 + (grade.charCodeAt(0) + grade.length * 100) * 101;
 }
@@ -97,7 +110,8 @@ const toChoice = (q: RawQ, id: string): ChoiceQuestion => ({ id, prompt: q.promp
 
 function buildModule(plan: GradePlan, unit: Unit, prev: Unit, week: number, day: number, band: BandId): LearningModule {
   const seed = hash(plan.grade, week, day);
-  const n = v(seed + 5, 2, 9);
+  const level = levelFor(week);
+  const n = sparkFor(band, week, day, seed);
   const id = `school-${plan.grade.toLowerCase()}-w${String(week).padStart(2, "0")}d${day}`;
   const focus = FOCUS[day - 1]!;
   const qs = unit.make(n);
@@ -110,8 +124,8 @@ function buildModule(plan: GradePlan, unit: Unit, prev: Unit, week: number, day:
     category: "school",
     bands: [band],
     grades: [plan.grade],
-    title: l(`${unit.skill.en} (Week ${week}, Day ${day})`, `${unit.skill.es} (Semana ${week}, Día ${day})`),
-    summary: l(`${focus.en} · Week ${week} of ${WEEKS_PER_YEAR}`, `${focus.es} · Semana ${week} de ${WEEKS_PER_YEAR}`),
+    title: l(`${unit.skill.en} · Level ${level} (Week ${week}, Day ${day})`, `${unit.skill.es} · Nivel ${level} (Semana ${week}, Día ${day})`),
+    summary: l(`Level ${level} · ${focus.en} · Week ${week} of ${WEEKS_PER_YEAR}`, `Nivel ${level} · ${focus.es} · Semana ${week} de ${WEEKS_PER_YEAR}`),
     skills: [unit.skill],
     lesson: [
       { emoji: unit.emoji, title: unit.skill, body: unit.idea },

@@ -147,7 +147,7 @@ const g1Units: Unit[] = [
     skill: l("Subtracting within 10", "Restar hasta 10"),
     idea: l("Subtracting takes away. Start with the whole group and count back: 7 − 2 means 7, 6, 5. The − sign means 'take away'. You can also think: how far is it from 5 up to 7?", "Restar es quitar. Empieza con el grupo completo y cuenta hacia atrás: 7 − 2 significa 7, 6, 5. El signo − significa «quitar». También piensa: ¿cuánto hay de 5 a 7?"),
     example: (n) => { const a = n + 1, b = Math.max(1, n - 1); return l(`You bake ${a} cookies 🍪 and share ${b} with a friend. Count back ${b} from ${a}: ${a} − ${b} = ${a - b} cookies left. Subtraction undoes addition: ${a - b} + ${b} = ${a}.`, `Horneas ${a} galletas 🍪 y compartes ${b} con un amigo. Cuenta ${b} hacia atrás desde ${a}: ${a} − ${b} = ${a - b} galletas. La resta deshace la suma: ${a - b} + ${b} = ${a}.`); },
-    make: (n) => { const a = n + 1, b = Math.max(1, n - 1); return [
+    make: (n0) => { const n = ((n0 - 1) % 8) + 1; const a = n + 1, b = Math.max(1, n - 1); return [
       numQ(l(`${a} − ${b} = ?`, `${a} − ${b} = ¿?`), a - b, n, l(`Count back ${b} from ${a}.`, `Cuenta ${b} hacia atrás desde ${a}.`)),
       numQ(l(`10 − ${a} = ?`, `10 − ${a} = ¿?`), 10 - a, n + 1, l(`From 10 count back ${a}.`, `Desde 10 cuenta ${a} hacia atrás.`)),
       numQ(l(`${a} − ___ = ${a - b}`, `${a} − ___ = ${a - b}`), b, n + 2, l(`What did we take away? ${b}.`, `¿Qué quitamos? ${b}.`)),

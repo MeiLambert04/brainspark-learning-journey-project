@@ -216,7 +216,7 @@ const g11: Unit[] = [
     (n) => eq(`${n} red of 10. P(red) in %?`, `${n} rojas de 10. ¿P(roja) en %?`, n * 10, "× 10.", "× 10."),
     (n) => eq(`Outcomes of rolling one die?`, `¿Resultados al lanzar un dado?`, 6, "Faces 1–6.", "Caras 1–6."),
     (n) => eq(`Outcomes of flipping ${Math.min(n, 5)} coins?`, `¿Resultados al lanzar ${Math.min(n, 5)} monedas?`, 2 ** Math.min(n, 5), "2 per coin.", "2 por moneda."),
-    (n) => eq(`P(event) = ${n * 10}%. P(not) in %?`, `P(evento) = ${n * 10}%. ¿P(no) en %?`, 100 - n * 10, "100 − P.", "100 − P."),
+    (n0) => { const n = ((n0 - 1) % 9) + 1; return eq(`P(event) = ${n * 10}%. P(not) in %?`, `P(evento) = ${n * 10}%. ¿P(no) en %?`, 100 - n * 10, "100 − P.", "100 − P."); },
     (n) => eq(`Shirts ${n}, pants 3. Outfits?`, `Camisas ${n}, pantalones 3. ¿Conjuntos?`, 3 * n, "Multiply choices.", "Multiplica opciones."),
   ]),
   u("📊", l("Sequences and series", "Sucesiones y series"), l("Arithmetic sequences add the same amount; geometric multiply.", "Las aritméticas suman lo mismo; las geométricas multiplican."), (n) => l(`${n}, ${2 * n}, ${3 * n}… adds ${n} each step.`, `${n}, ${2 * n}, ${3 * n}… suma ${n} cada paso.`), [
