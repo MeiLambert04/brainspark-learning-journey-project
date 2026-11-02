@@ -8,6 +8,7 @@ import { UI } from "@/lib/i18n";
 import { CategoryIcon } from "@/components/brand/Icon";
 import { StatusBadge } from "@/components/brand/StatusBadge";
 import { moduleProgress } from "@/lib/learning";
+import { SchoolYear } from "@/components/learn/SchoolYear";
 
 export const Route = createFileRoute("/categories/$category")({
   loader: ({ params }) => {
@@ -52,6 +53,7 @@ function CategoryPage() {
         <p className="mt-4 inline-block rounded-2xl bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground">💡 {t(UI.fictional)}</p>
       )}
 
+      {c.slug === "school" && <SchoolYear />}
       {mods.length > 0 && (
         <section className="mt-10">
           <h2 className="mb-4 text-2xl font-bold">{t(UI.lessonsHere)}</h2>
