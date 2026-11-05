@@ -23,7 +23,6 @@ export type GradePlan = {
 };
 
 export const WEEKS_PER_YEAR = 36;
-const WEEKS_PER_UNIT = 4;
 
 /* ---------- deterministic helpers: the same day always builds the same lesson ---------- */
 
@@ -144,7 +143,8 @@ export function buildYear(plan: GradePlan): LearningModule[] {
   const band = bandForGrade(plan.grade);
   const mods: LearningModule[] = [];
   for (let week = 1; week <= WEEKS_PER_YEAR; week++) {
-    const ui = Math.floor((week - 1) / WEEKS_PER_UNIT) % plan.units.length;
+    const per = Math.max(1, Math.floor(WEEKS_PER_YEAR / plan.units.length));
+    const ui = Math.floor((week - 1) / per) % plan.units.length;
     const unit = plan.units[ui]!;
     const prev = plan.units[(ui - 1 + plan.units.length) % plan.units.length]!;
     for (let day = 1; day <= 5; day++) mods.push(buildModule(plan, unit, prev, week, day, band));

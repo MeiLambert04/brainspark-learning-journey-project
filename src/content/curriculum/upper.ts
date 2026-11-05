@@ -1,6 +1,18 @@
 import type { GradePlan, RawQ, Unit } from "./core";
 import { l, numQ } from "./core";
 import type { L } from "../types";
+import { G3, G4, G5 } from "./subjects/elementary";
+import { G6, G7, G8 } from "./subjects/middle";
+import { G9, G10, G11, G12 } from "./subjects/high";
+import { EXTRA_ELEMENTARY, EXTRA_MIDDLE, EXTRA_HIGH } from "./subjects/extras";
+
+/** Alternate math with subjects so every week brings a different class. */
+function mix(math: Unit[], subj: Unit[], extra: Unit[], shift: number): Unit[] {
+  const ex = [...extra.slice(shift % extra.length), ...extra.slice(0, shift % extra.length)];
+  const out: Unit[] = []; const n = Math.max(math.length, subj.length, ex.length);
+  for (let i = 0; i < n; i++) { if (math[i]) out.push(math[i]!); if (subj[i]) out.push(subj[i]!); if (ex[i]) out.push(ex[i]!); }
+  return out;
+}
 
 /** Compact numeric unit: each q(n) returns [prompt, answer, explain]. */
 type Q = (n: number) => [L, number, L];
@@ -255,14 +267,14 @@ const g12: Unit[] = [
 const P = (grade: GradePlan["grade"], emoji: string, en: string, es: string, len: string, les: string, units: Unit[]): GradePlan => ({ grade, emoji, theme: l(en, es), themeLine: l(len, les), units });
 
 export const UPPER_PLANS: GradePlan[] = [
-  P("3", "🧩", "Puzzle Builders", "Constructores de Acertijos", "Multiplication, division, area and perimeter.", "Multiplicación, división, área y perímetro.", g3),
-  P("4", "🍕", "Fraction Kitchen", "Cocina de Fracciones", "Big multiplication, fractions and measurement.", "Multiplicación grande, fracciones y medidas.", g4),
-  P("5", "🏗️", "Young Engineers", "Jóvenes Ingenieros", "Decimals, volume and order of operations.", "Decimales, volumen y orden de operaciones.", g5),
-  P("6", "🛒", "Market Math", "Matemáticas del Mercado", "Ratios, percentages and first equations.", "Razones, porcentajes y primeras ecuaciones.", g6),
-  P("7", "🌡️", "Weather & Wheels", "Clima y Ruedas", "Integers, two-step equations and circles.", "Enteros, ecuaciones de dos pasos y círculos.", g7),
-  P("8", "🛰️", "Space Navigators", "Navegantes del Espacio", "Linear functions, Pythagoras and exponents.", "Funciones lineales, Pitágoras y exponentes.", g8),
-  P("9", "🔐", "Code Breakers", "Descifradores", "Equations, systems and statistics.", "Ecuaciones, sistemas y estadística.", g9),
-  P("10", "🏛️", "Architects", "Arquitectos", "Similarity, quadratics and trigonometry.", "Semejanza, cuadráticas y trigonometría.", g10),
-  P("11", "🚀", "Launch Lab", "Laboratorio de Lanzamiento", "Exponential growth, probability and sequences.", "Crecimiento exponencial, probabilidad y sucesiones.", g11),
-  P("12", "🎓", "Future Ready", "Listos para el Futuro", "Financial math, calculus ideas and data reasoning.", "Matemática financiera, cálculo y razonamiento con datos.", g12),
+  P("3", "🧩", "Puzzle Builders", "Constructores de Acertijos", "Multiplication, division, area and perimeter.", "Multiplicación, división, área y perímetro.", mix(g3, G3, EXTRA_ELEMENTARY, 0)),
+  P("4", "🍕", "Fraction Kitchen", "Cocina de Fracciones", "Big multiplication, fractions and measurement.", "Multiplicación grande, fracciones y medidas.", mix(g4, G4, EXTRA_ELEMENTARY, 2)),
+  P("5", "🏗️", "Young Engineers", "Jóvenes Ingenieros", "Decimals, volume and order of operations.", "Decimales, volumen y orden de operaciones.", mix(g5, G5, EXTRA_ELEMENTARY, 4)),
+  P("6", "🛒", "Market Math", "Matemáticas del Mercado", "Ratios, percentages and first equations.", "Razones, porcentajes y primeras ecuaciones.", mix(g6, G6, EXTRA_MIDDLE, 0)),
+  P("7", "🌡️", "Weather & Wheels", "Clima y Ruedas", "Integers, two-step equations and circles.", "Enteros, ecuaciones de dos pasos y círculos.", mix(g7, G7, EXTRA_MIDDLE, 2)),
+  P("8", "🛰️", "Space Navigators", "Navegantes del Espacio", "Linear functions, Pythagoras and exponents.", "Funciones lineales, Pitágoras y exponentes.", mix(g8, G8, EXTRA_MIDDLE, 4)),
+  P("9", "🔐", "Code Breakers", "Descifradores", "Equations, systems and statistics.", "Ecuaciones, sistemas y estadística.", mix(g9, G9, EXTRA_HIGH, 0)),
+  P("10", "🏛️", "Architects", "Arquitectos", "Similarity, quadratics and trigonometry.", "Semejanza, cuadráticas y trigonometría.", mix(g10, G10, EXTRA_HIGH, 2)),
+  P("11", "🚀", "Launch Lab", "Laboratorio de Lanzamiento", "Exponential growth, probability and sequences.", "Crecimiento exponencial, probabilidad y sucesiones.", mix(g11, G11, EXTRA_HIGH, 4)),
+  P("12", "🎓", "Future Ready", "Listos para el Futuro", "Financial math, calculus ideas and data reasoning.", "Matemática financiera, cálculo y razonamiento con datos.", mix(g12, G12, EXTRA_HIGH, 6)),
 ];
