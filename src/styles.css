@@ -4,6 +4,13 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@theme {
+  --color-night: oklch(0.22 0.06 262);
+  --color-night-soft: oklch(0.28 0.06 262);
+  --color-night-foreground: oklch(0.97 0.01 250);
+  --color-gold: oklch(0.83 0.14 85);
+}
+
 @theme inline {
   --font-display: var(--band-display), "Fredoka", system-ui, sans-serif;
   --font-sans: "Nunito Sans", system-ui, sans-serif;
@@ -197,4 +204,14 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Gold sparks for the homepage (same for every grade) */
+@utility gold-sparks {
+  background-image:
+    radial-gradient(circle, var(--color-gold) 1.5px, transparent 2px),
+    radial-gradient(circle, var(--color-gold) 1px, transparent 1.5px),
+    radial-gradient(circle, var(--color-gold) 2px, transparent 2.5px);
+  background-size: 180px 160px, 110px 130px, 260px 240px;
+  background-position: 20px 30px, 70px 90px, 140px 10px;
 }

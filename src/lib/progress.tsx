@@ -1,6 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import type { GradeId, L, Lang, StepId } from "@/content/types";
 import { bandForGrade } from "@/content/grades";
+import { getModule } from "@/content/modules";
+
+/** Only show work that belongs to the chosen grade (e.g. hide Kindergarten lessons from Grade 1–12). */
+export function belongsToGrade(moduleId: string, grade: GradeId | null): boolean {
+  const g = getModule(moduleId)?.grades;
+  return !g || !grade || g.includes(grade);
+}
 
 type ModuleState = { done: StepId[]; quizScore?: number; reflections?: string[] };
 type Activity = { moduleId: string; step: StepId; at: string };
@@ -69,6 +76,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     <ProgressContext.Provider
       value={{
         ...state,
+        modules: Object.fromEntries(Object.entries(state.modules).filter(([id]) => belongsToGrade(id, state.grade))),
+        activity: state.activity.filter((a) => belongsToGrade(a.moduleId, state.grade)),
         hydrated,
         t,
         setLang: (lang) => setState((s) => ({ ...s, lang })),

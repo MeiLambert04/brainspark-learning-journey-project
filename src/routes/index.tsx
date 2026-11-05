@@ -37,12 +37,12 @@ function Index() {
   const inMod = inProgress ? getModule(inProgress[0]) : undefined;
 
   return (
-    <>
-      <section className="relative overflow-hidden bg-primary text-primary-foreground">
-        <div className="dot-grid absolute inset-0 opacity-10" aria-hidden />
+    <div className="relative overflow-hidden bg-night text-night-foreground">
+      <div className="gold-sparks pointer-events-none absolute inset-0 opacity-60" aria-hidden />
+      <section className="relative">
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 md:grid-cols-[1.05fr_1fr] md:py-20">
           <div className="animate-pop">
-            <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">
+            <span className="inline-flex items-center gap-2 rounded-full bg-gold px-3 py-1 text-xs font-bold text-night">
               K–12 · English & Español
             </span>
             <h1 className="mt-5 text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
@@ -53,17 +53,17 @@ function Index() {
               <Link
                 to={grade ? "/learn/$module" : "/grades"}
                 params={{ module: "money-basics" }}
-                className="inline-flex items-center gap-2 rounded-full bg-sun px-7 py-4 text-base font-extrabold text-foreground shadow-pop transition-transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-4 text-base font-extrabold text-night shadow-pop transition-transform hover:-translate-y-0.5"
               >
                 {t(UI.start)} <ArrowRight className="size-5" />
               </Link>
-              <Link to="/grades" className="rounded-full border-2 border-primary-foreground/40 px-5 py-3.5 text-sm font-bold hover:border-primary-foreground">
+              <Link to="/grades" className="rounded-full border-2 border-gold/60 px-5 py-3.5 text-sm font-bold hover:border-gold">
                 {g ? `${t(g.label)} · ${t(UI.changeGrade)}` : t(UI.pickGrade)}
               </Link>
             </div>
             <div className="mt-8 flex flex-wrap gap-2">
               {PILLARS.map((p) => (
-                <span key={p.l.en} className="inline-flex items-center gap-1.5 rounded-full bg-primary-foreground/10 px-3 py-1.5 text-sm font-semibold">
+                <span key={p.l.en} className="inline-flex items-center gap-1.5 rounded-full bg-night-foreground/10 px-3 py-1.5 text-sm font-semibold">
                   <p.icon className="size-4" /> {t(p.l)}
                 </span>
               ))}
@@ -82,11 +82,11 @@ function Index() {
       </section>
 
       {inMod && inProgress && (
-        <section className="mx-auto max-w-6xl px-4">
+        <section className="relative mx-auto max-w-6xl px-4">
           <Link
             to="/learn/$module"
             params={{ module: inMod.id }}
-            className="card-lift flex items-center justify-between gap-4 rounded-3xl bg-secondary p-5 text-secondary-foreground"
+            className="card-lift flex items-center justify-between gap-4 rounded-3xl border border-gold/40 bg-night-soft p-5 text-night-foreground"
           >
             <div>
               <p className="text-xs font-bold uppercase opacity-80">{t(UI.continue)}</p>
@@ -97,9 +97,9 @@ function Index() {
         </section>
       )}
 
-      <section className="mx-auto max-w-6xl px-4 py-14">
+      <section className="relative mx-auto max-w-6xl px-4 py-14">
         <div className="mb-8 flex items-end justify-between gap-4">
-          <h2 className="text-3xl font-bold sm:text-4xl">{t(UI.nineWorlds)}</h2>
+          <h2 className="text-3xl font-bold text-gold sm:text-4xl">{t(UI.nineWorlds)}</h2>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CATEGORIES.map((c) => (
@@ -107,7 +107,7 @@ function Index() {
               key={c.slug}
               to="/categories/$category"
               params={{ category: c.slug }}
-              className="card-lift group relative flex flex-col gap-4 overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-soft"
+              className="card-lift group relative flex flex-col gap-4 overflow-hidden rounded-3xl border border-night-foreground/10 bg-night-soft p-6 text-night-foreground"
             >
               <div className="flex items-start justify-between">
                 <span className={`grid size-14 place-items-center rounded-2xl ${c.tone.soft} ${c.tone.text}`}>
@@ -118,13 +118,13 @@ function Index() {
               <div>
                 <h3 className="text-xl font-bold">{t(c.title)}</h3>
                 <p className={`font-semibold ${c.tone.text}`}>{t(c.line)}</p>
-                <p className="mt-2 text-sm text-muted-foreground">{t(c.description)}</p>
+                <p className="mt-2 text-sm opacity-75">{t(c.description)}</p>
               </div>
-              <ArrowRight className="mt-auto size-5 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-foreground" />
+              <ArrowRight className="mt-auto size-5 text-gold transition-transform group-hover:translate-x-1" />
             </Link>
           ))}
         </div>
       </section>
-    </>
+    </div>
   );
 }
