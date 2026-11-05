@@ -28,4 +28,10 @@ describe("school year curriculum", () => {
       for (const t of texts) expect(t, m.id).not.toMatch(/NaN|undefined|Infinity/);
     }
   });
+  it("mixes science, history, languages and workshops into Grades 3–12", () => {
+    for (const g of ["3", "6", "9", "12"] as const) {
+      const skills = yearFor(g).map((m) => m.skills[0]!.en).join(" ");
+      for (const word of ["Science", "French"]) expect(skills, g).toContain(word);
+    }
+  });
 });

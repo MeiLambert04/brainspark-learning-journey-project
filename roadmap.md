@@ -17,7 +17,7 @@
 - [x] Add tests for the generated curriculum
 - [x] Verify new journeys and phone, tablet, desktop layouts
 - [x] Lessons get harder through the year (Levels 1–3)
-- [ ] Wire subjects (science, history, English, Spanish, entrepreneurship, Bitcoin/discernment) into Grades 3–12
-- [ ] Add French, Latin, Biology, Marine Biology, AI / Art / Creative workshops
+- [x] Wire subjects (science, history, English, Spanish, entrepreneurship, Bitcoin/discernment) into Grades 3–12
+- [x] Add French, Latin, Biology, Marine Biology, AI / Art / Creative workshops
 - [ ] Homepage all dark blue (every grade theme) with gold sparks
 - [ ] AI helper character with a wardrobe to customize it
