@@ -117,7 +117,7 @@ function Index() {
               </div>
               <div>
                 <h3 className="text-xl font-bold">{t(c.title)}</h3>
-                <p className={`font-semibold ${c.tone.text}`}>{t(c.line)}</p>
+                <p className="font-semibold text-gold">{t(c.line)}</p>
                 <p className="mt-2 text-sm opacity-75">{t(c.description)}</p>
               </div>
               <ArrowRight className="mt-auto size-5 text-gold transition-transform group-hover:translate-x-1" />
