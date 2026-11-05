@@ -19,7 +19,7 @@
 - [x] Lessons get harder through the year (Levels 1–3)
 - [x] Wire subjects (science, history, English, Spanish, entrepreneurship, Bitcoin/discernment) into Grades 3–12
 - [x] Add French, Latin, Biology, Marine Biology, AI / Art / Creative workshops
-- [ ] Homepage all dark blue (every grade theme) with gold sparks
+- [x] Homepage all dark blue (every grade theme) with gold sparks
 - [ ] AI helper character with a wardrobe to customize it
-- [ ] Open Creative Studio
-- [ ] More games in Game Center
+- [x] Open Creative Studio
+- [x] More games in Game Center

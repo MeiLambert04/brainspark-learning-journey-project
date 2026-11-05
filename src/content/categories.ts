@@ -12,8 +12,8 @@ export const CATEGORIES: Category[] = [
     slug: "game-center", icon: "Gamepad2", status: "live",
     title: { en: "Game Center", es: "Centro de Juegos" }, line: { en: "Play to learn.", es: "Juega para aprender." },
     description: { en: "Learning games with goals, not endless scrolling.", es: "Juegos con propósito, no para pasar el rato." },
-    tone: { bg: "bg-cat-2", text: "text-cat-2", soft: "bg-cat-2/12" }, moduleIds: ["money-basics"],
-    upcoming: [{ en: "Logic maze", es: "Laberinto lógico" }, { en: "Word builder", es: "Constructor de palabras" }],
+    tone: { bg: "bg-cat-2", text: "text-cat-2", soft: "bg-cat-2/12" }, moduleIds: ["money-basics", "game-logic-maze", "game-word-builder", "game-fact-detective", "game-ocean-quest"],
+    upcoming: [{ en: "Memory match", es: "Laberinto lógico" }, { en: "Speed math race", es: "Carrera de matemáticas" }],
   },
   {
     slug: "future-world", icon: "Telescope", status: "soon",
@@ -30,11 +30,11 @@ export const CATEGORIES: Category[] = [
     upcoming: [{ en: "Life cycles", es: "Ciclos de vida" }, { en: "Backyard field journal", es: "Diario de campo" }],
   },
   {
-    slug: "creative-studio", icon: "Palette", status: "soon",
+    slug: "creative-studio", icon: "Palette", status: "live",
     title: { en: "Creative Studio", es: "Estudio Creativo" }, line: { en: "Make something.", es: "Crea algo." },
     description: { en: "Drawing, music, stories and design projects.", es: "Dibujo, música, historias y diseño." },
-    tone: { bg: "bg-cat-5", text: "text-cat-5", soft: "bg-cat-5/12" }, moduleIds: [],
-    upcoming: [{ en: "Story maker", es: "Creador de cuentos" }, { en: "Beat lab", es: "Laboratorio de ritmos" }],
+    tone: { bg: "bg-cat-5", text: "text-cat-5", soft: "bg-cat-5/12" }, moduleIds: ["studio-art", "studio-stories", "studio-design", "studio-ai-art"],
+    upcoming: [{ en: "Drawing canvas", es: "Lienzo de dibujo" }, { en: "Beat lab", es: "Laboratorio de ritmos" }],
   },
   {
     slug: "innovation-lab", icon: "Cog", status: "soon",
