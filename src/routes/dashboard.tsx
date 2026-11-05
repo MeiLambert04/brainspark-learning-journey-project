@@ -30,6 +30,10 @@ function Dashboard() {
   const thisWeek = hydrated ? weekCount(activity) : 0;
   const pct = Math.min(100, Math.round((thisWeek / weeklyGoal) * 100));
   const skills = MODULES.filter((m) => (modules[m.id]?.done.length ?? 0) > 0).flatMap((m) => m.skills);
+  const started = MODULES.filter((m) => modules[m.id]);
+  const mine = MODULES.filter((m) => m.grades?.includes(grade ?? "K") && !modules[m.id]?.done.length).slice(0, 3);
+  const journeys = started.length ? started : MODULES.filter((m) => !m.grades).slice(0, 1);
+  const upNext = [...started, ...mine].slice(0, 6);
   const R = 52, C = 2 * Math.PI * R;
   const nextLive = CATEGORIES.filter((c) => c.status === "soon").slice(0, 2);
 
@@ -71,7 +75,7 @@ function Dashboard() {
         <section className="rounded-3xl bg-secondary p-6 text-secondary-foreground shadow-soft">
           <h2 className="text-xl font-bold">{t({ en: "Next steps", es: "Siguientes pasos" })}</h2>
           <ul className="mt-4 space-y-3">
-            {MODULES.map((m) => {
+            {upNext.map((m) => {
               const n = nextStep(modules[m.id]?.done ?? []);
               return (
                 <li key={m.id}>
@@ -95,7 +99,7 @@ function Dashboard() {
       <section className="mt-4 grid gap-4 lg:grid-cols-2">
         <div className="rounded-3xl border border-border bg-card p-6 shadow-soft">
           <h2 className="text-xl font-bold">{t({ en: "Journeys", es: "Recorridos" })}</h2>
-          {MODULES.map((m) => {
+          {journeys.map((m) => {
             const p = moduleProgress(modules[m.id]?.done ?? []);
             return (
               <div key={m.id} className="mt-4">
