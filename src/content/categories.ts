@@ -16,17 +16,17 @@ export const CATEGORIES: Category[] = [
     upcoming: [{ en: "Memory match", es: "Laberinto lógico" }, { en: "Speed math race", es: "Carrera de matemáticas" }],
   },
   {
-    slug: "future-world", icon: "Telescope", status: "soon",
+    slug: "future-world", icon: "Telescope", status: "live",
     title: { en: "Future World", es: "Mundo Futuro" }, line: { en: "Explore careers.", es: "Explora carreras." },
     description: { en: "Meet jobs of today and tomorrow, from coders to marine biologists.", es: "Conoce trabajos de hoy y mañana, de programadores a biólogos marinos." },
-    tone: { bg: "bg-cat-3", text: "text-cat-3", soft: "bg-cat-3/12" }, moduleIds: [],
+    tone: { bg: "bg-cat-3", text: "text-cat-3", soft: "bg-cat-3/12" }, moduleIds: ["future-careers", "future-ai-1", "future-ai-2"],
     upcoming: [{ en: "Career cards", es: "Tarjetas de carreras" }, { en: "How AI works", es: "Cómo funciona la IA" }],
   },
   {
-    slug: "nature-lab", icon: "Leaf", status: "soon",
+    slug: "nature-lab", icon: "Leaf", status: "live",
     title: { en: "Nature Lab", es: "Laboratorio Natural" }, line: { en: "Explore nature.", es: "Explora la naturaleza." },
     description: { en: "Plants, animals, weather and the planet we share.", es: "Plantas, animales, clima y el planeta que compartimos." },
-    tone: { bg: "bg-cat-4", text: "text-cat-4", soft: "bg-cat-4/12" }, moduleIds: [],
+    tone: { bg: "bg-cat-4", text: "text-cat-4", soft: "bg-cat-4/12" }, moduleIds: ["nature-biology-1", "nature-biology-2", "nature-biology-3", "nature-marine-1", "nature-marine-2", "nature-marine-3", "nature-science-weather", "nature-science-space"],
     upcoming: [{ en: "Life cycles", es: "Ciclos de vida" }, { en: "Backyard field journal", es: "Diario de campo" }],
   },
   {
@@ -37,10 +37,10 @@ export const CATEGORIES: Category[] = [
     upcoming: [{ en: "Drawing canvas", es: "Lienzo de dibujo" }, { en: "Beat lab", es: "Laboratorio de ritmos" }],
   },
   {
-    slug: "innovation-lab", icon: "Cog", status: "soon",
+    slug: "innovation-lab", icon: "Cog", status: "live",
     title: { en: "Innovation Lab", es: "Laboratorio de Innovación" }, line: { en: "Invent and build.", es: "Inventa y construye." },
     description: { en: "Coding, robots, AI and entrepreneurship challenges.", es: "Programación, robots, IA y emprendimiento." },
-    tone: { bg: "bg-cat-6", text: "text-cat-6", soft: "bg-cat-6/12" }, moduleIds: [],
+    tone: { bg: "bg-cat-6", text: "text-cat-6", soft: "bg-cat-6/12" }, moduleIds: ["innovation-coding", "innovation-inventor", "innovation-ai-build"],
     upcoming: [{ en: "Block coding", es: "Programación por bloques" }, { en: "Pitch your idea", es: "Presenta tu idea" }],
   },
   {
@@ -51,10 +51,10 @@ export const CATEGORIES: Category[] = [
     upcoming: [{ en: "What is Bitcoin? (no real wallets)", es: "¿Qué es Bitcoin? (sin billeteras reales)" }, { en: "Saving goals", es: "Metas de ahorro" }],
   },
   {
-    slug: "life-simulator", icon: "Route", status: "soon",
+    slug: "life-simulator", icon: "Route", status: "live",
     title: { en: "Life Simulator", es: "Simulador de Vida" }, line: { en: "Practice decisions.", es: "Practica decisiones." },
     description: { en: "Try real-life choices safely and see what happens.", es: "Prueba decisiones de la vida real de forma segura." },
-    tone: { bg: "bg-cat-8", text: "text-cat-8", soft: "bg-cat-8/12" }, moduleIds: [],
+    tone: { bg: "bg-cat-8", text: "text-cat-8", soft: "bg-cat-8/12" }, moduleIds: ["life-first-job"],
     upcoming: [{ en: "My first job", es: "Mi primer trabajo" }, { en: "Plan a trip", es: "Planea un viaje" }],
   },
   {

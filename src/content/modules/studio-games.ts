@@ -5,7 +5,7 @@ import { S } from "../curriculum/subjects/helper";
 import { EXTRA_ELEMENTARY, EXTRA_MIDDLE } from "../curriculum/subjects/extras";
 
 /** Turns one topic into a full journey (lesson → practice → quiz → game → reflect). */
-function journey(id: string, category: string, title: string, unit: Unit, n = 3): LearningModule {
+export function journey(id: string, category: string, title: string, unit: Unit, n = 3): LearningModule {
   const [en, es] = title.split("|").map((x) => x.trim());
   const qs = unit.make(n);
   const ch = (i: number, k: string) => ({ id: `${id}-${k}${i}`, prompt: qs[i]!.prompt, options: qs[i]!.options, answer: qs[i]!.answer, hint: qs[i]!.explain, explain: qs[i]!.explain });
