@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { BarChart3, GraduationCap, Home, Map } from "lucide-react";
+import { BarChart3, Bot, GraduationCap, Home, Map } from "lucide-react";
 import type { ReactNode } from "react";
 import { useProgress } from "@/lib/progress";
 import { UI } from "@/lib/i18n";
@@ -11,6 +11,7 @@ const NAV = [
   { to: "/", label: UI.home, icon: Home },
   { to: "/grades", label: UI.grades, icon: GraduationCap },
   { to: "/dashboard", label: UI.progress, icon: BarChart3 },
+  { to: "/helper", label: { en: "Helper", es: "Ayudante" }, icon: Bot },
   { to: "/roadmap", label: UI.roadmap, icon: Map },
 ] as const;
 
@@ -76,7 +77,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <p>{t(UI.privacy)}</p>
         </div>
       </footer>
-      <nav className="fixed inset-x-3 bottom-3 z-30 grid grid-cols-4 rounded-2xl border border-border bg-card/95 p-1.5 shadow-pop backdrop-blur md:hidden">
+      <nav className="fixed inset-x-3 bottom-3 z-30 grid grid-cols-5 rounded-2xl border border-border bg-card/95 p-1.5 shadow-pop backdrop-blur md:hidden">
         {NAV.map((n) => (
           <Link
             key={n.to}

@@ -20,6 +20,6 @@
 - [x] Wire subjects (science, history, English, Spanish, entrepreneurship, Bitcoin/discernment) into Grades 3–12
 - [x] Add French, Latin, Biology, Marine Biology, AI / Art / Creative workshops
 - [x] Homepage all dark blue (every grade theme) with gold sparks
-- [ ] AI helper character with a wardrobe to customize it
+- [x] AI helper character with a wardrobe to customize it
 - [x] Open Creative Studio
 - [x] More games in Game Center
