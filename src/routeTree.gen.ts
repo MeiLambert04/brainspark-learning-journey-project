@@ -14,6 +14,7 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as GradesRouteImport } from './routes/grades'
 import { Route as HelperRouteImport } from './routes/helper'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as CategoriesCategoryRouteImport } from './routes/categories.$category'
 import { Route as LearnModuleIndexRouteImport } from './routes/learn.$module.index'
 import { Route as LearnModuleStepRouteImport } from './routes/learn.$module.$step'
@@ -43,6 +44,11 @@ const RoadmapRoute = RoadmapRouteImport.update({
   path: '/roadmap',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CategoriesCategoryRoute = CategoriesCategoryRouteImport.update({
   id: '/categories/$category',
   path: '/categories/$category',
@@ -65,6 +71,7 @@ export interface FileRoutesByFullPath {
   '/grades': typeof GradesRoute
   '/helper': typeof HelperRoute
   '/roadmap': typeof RoadmapRoute
+  '/api/chat': typeof ApiChatRoute
   '/categories/$category': typeof CategoriesCategoryRoute
   '/learn/$module/$step': typeof LearnModuleStepRoute
   '/learn/$module/': typeof LearnModuleIndexRoute
@@ -75,6 +82,7 @@ export interface FileRoutesByTo {
   '/grades': typeof GradesRoute
   '/helper': typeof HelperRoute
   '/roadmap': typeof RoadmapRoute
+  '/api/chat': typeof ApiChatRoute
   '/categories/$category': typeof CategoriesCategoryRoute
   '/learn/$module/$step': typeof LearnModuleStepRoute
   '/learn/$module': typeof LearnModuleIndexRoute
@@ -86,6 +94,7 @@ export interface FileRoutesById {
   '/grades': typeof GradesRoute
   '/helper': typeof HelperRoute
   '/roadmap': typeof RoadmapRoute
+  '/api/chat': typeof ApiChatRoute
   '/categories/$category': typeof CategoriesCategoryRoute
   '/learn/$module/$step': typeof LearnModuleStepRoute
   '/learn/$module/': typeof LearnModuleIndexRoute
@@ -98,6 +107,7 @@ export interface FileRouteTypes {
     | '/grades'
     | '/helper'
     | '/roadmap'
+    | '/api/chat'
     | '/categories/$category'
     | '/learn/$module/$step'
     | '/learn/$module/'
@@ -108,6 +118,7 @@ export interface FileRouteTypes {
     | '/grades'
     | '/helper'
     | '/roadmap'
+    | '/api/chat'
     | '/categories/$category'
     | '/learn/$module/$step'
     | '/learn/$module'
@@ -118,6 +129,7 @@ export interface FileRouteTypes {
     | '/grades'
     | '/helper'
     | '/roadmap'
+    | '/api/chat'
     | '/categories/$category'
     | '/learn/$module/$step'
     | '/learn/$module/'
@@ -129,6 +141,7 @@ export interface RootRouteChildren {
   GradesRoute: typeof GradesRoute
   HelperRoute: typeof HelperRoute
   RoadmapRoute: typeof RoadmapRoute
+  ApiChatRoute: typeof ApiChatRoute
   CategoriesCategoryRoute: typeof CategoriesCategoryRoute
   LearnModuleStepRoute: typeof LearnModuleStepRoute
   LearnModuleIndexRoute: typeof LearnModuleIndexRoute
@@ -171,6 +184,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RoadmapRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/categories/$category': {
       id: '/categories/$category'
       path: '/categories/$category'
@@ -201,6 +221,7 @@ const rootRouteChildren: RootRouteChildren = {
   GradesRoute: GradesRoute,
   HelperRoute: HelperRoute,
   RoadmapRoute: RoadmapRoute,
+  ApiChatRoute: ApiChatRoute,
   CategoriesCategoryRoute: CategoriesCategoryRoute,
   LearnModuleStepRoute: LearnModuleStepRoute,
   LearnModuleIndexRoute: LearnModuleIndexRoute,
