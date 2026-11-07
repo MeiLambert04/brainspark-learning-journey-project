@@ -23,3 +23,5 @@
 - [x] AI helper character with a wardrobe to customize it
 - [x] Open Creative Studio
 - [x] More games in Game Center
+- [x] Open Nature Lab, Future World, Innovation Lab, Life Simulator
+- [x] Talk with the AI helper

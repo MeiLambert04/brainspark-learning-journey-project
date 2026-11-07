@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useProgress } from "@/lib/progress";
 import { COLORS, DEFAULT_OUTFIT, EXTRAS, EYES, HATS, TIPS, useOutfit, type Outfit } from "@/lib/helper";
 import { HelperAvatar } from "@/components/brand/Helper";
-import { StatusBadge } from "@/components/brand/StatusBadge";
+import { HelperChat } from "@/components/brand/HelperChat";
 import type { L } from "@/content/types";
 import { cn } from "@/lib/utils";
 
@@ -40,7 +40,7 @@ function Row({ title, items, value, onPick }: { title: L; items: { id: string; l
 }
 
 function HelperPage() {
-  const { t } = useProgress();
+  const { t, grade } = useProgress();
   const [outfit, set] = useOutfit();
   const [tip, setTip] = useState(0);
   const pick = (k: keyof Outfit) => (id: string) => set({ [k]: id });
@@ -61,10 +61,7 @@ function HelperPage() {
               {t({ en: "Another tip", es: "Otro consejo" })}
             </button>
           </div>
-          <div className="mt-4 flex items-center justify-between gap-2 rounded-2xl border border-dashed border-border p-3 text-left text-sm">
-            <span>{t({ en: "Talking with an AI tutor", es: "Hablar con un tutor de IA" })}</span>
-            <StatusBadge live={false} />
-          </div>
+          <HelperChat name={outfit.name || "Sparky"} grade={grade} />
         </div>
 
         <div className="space-y-6">
