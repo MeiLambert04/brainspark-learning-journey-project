@@ -17,9 +17,11 @@ type State = {
   modules: Record<string, ModuleState>;
   activity: Activity[];
   weeklyGoal: number;
+  /** Best test score (percent) per exam id. */
+  exams: Record<string, number>;
 };
 
-const DEFAULT: State = { lang: "en", grade: null, modules: {}, activity: [], weeklyGoal: 5 };
+const DEFAULT: State = { lang: "en", grade: null, modules: {}, activity: [], weeklyGoal: 5, exams: {} };
 const KEY = "brainspark-v1";
 
 type Ctx = State & {
@@ -28,6 +30,7 @@ type Ctx = State & {
   setGrade: (g: GradeId) => void;
   completeStep: (moduleId: string, step: StepId, extra?: Partial<ModuleState>) => void;
   setWeeklyGoal: (n: number) => void;
+  recordExam: (id: string, pct: number) => void;
   reset: () => void;
   hydrated: boolean;
 };
@@ -84,6 +87,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         setGrade: (grade) => setState((s) => ({ ...s, grade })),
         setWeeklyGoal: (weeklyGoal) => setState((s) => ({ ...s, weeklyGoal })),
         completeStep,
+        recordExam: (id, pct) => setState((s) => ({ ...s, exams: { ...s.exams, [id]: Math.max(pct, s.exams[id] ?? 0) } })),
         reset: () => setState((s) => ({ ...DEFAULT, lang: s.lang })),
       }}
     >
