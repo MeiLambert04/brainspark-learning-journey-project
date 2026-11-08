@@ -116,7 +116,9 @@ function buildModule(plan: GradePlan, unit: Unit, prev: Unit, week: number, day:
   const qs = unit.make(n);
   const review = prev.make(n + 11).slice(0, 2);
   const practice = qs.slice(0, 2).map((q, i) => toChoice(q, `${id}-p${i + 1}`));
-  const quiz = [...qs.slice(2, 5), ...review].map((q, i) => toChoice(q, `${id}-q${i + 1}`));
+  // Quiz uses a harder spark number than practice, plus review from the last unit.
+  const hard = unit.make(n + (band === "sprout" ? 1 : 4));
+  const quiz = [...hard.slice(2, 5), ...review].map((q, i) => toChoice(q, `${id}-q${i + 1}`));
   const gameQuestions = [...quiz].reverse().map((q, i) => ({ ...q, id: `${id}-g${i + 1}` }));
   return {
     id,
