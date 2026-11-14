@@ -73,7 +73,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <main>{children}</main>
       <footer className="mx-auto mt-20 max-w-6xl px-4 pb-10 text-sm text-muted-foreground">
         <div className="flex flex-col gap-2 border-t border-border pt-6 sm:flex-row sm:justify-between">
-          <p>© BrainSpark · {t(UI.promise)}</p>
+          <div className="flex flex-wrap gap-4">
+            <p>© BrainSpark · {t(UI.promise)}</p>
+            <Link to="/little-explorers" className="font-bold underline underline-offset-4">Calm Play · K–3</Link>
+            <Link to="/mind-lab" className="font-bold underline underline-offset-4">Mind Lab · 3–7</Link>
+          </div>
           <p>{t(UI.privacy)}</p>
         </div>
       </footer>
