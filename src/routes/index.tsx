@@ -10,6 +10,7 @@ import { CategoryIcon } from "@/components/brand/Icon";
 import { StatusBadge } from "@/components/brand/StatusBadge";
 import { getModule } from "@/content/modules";
 import { moduleProgress } from "@/lib/learning";
+import "@/components/games/games.css";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -96,6 +97,23 @@ function Index() {
           </Link>
         </section>
       )}
+
+      <section className="relative mx-auto max-w-6xl px-4 pt-12" aria-label="BrainSpark games">
+        <div className="bs-home-invite">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-teal-200">Little Explorers · K–3</span>
+            <h2>Calm Play Games</h2>
+            <p>Little discoveries, big imaginations. Six quiet games inspired by nature, creativity, and mindful moments.</p>
+            <Link to="/little-explorers">Explore Calm Play →</Link>
+          </div>
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-teal-200">Curious minds · Grades 3–7</span>
+            <h2>Mind Lab</h2>
+            <p>Crack a code, design a world, or try an experiment. Six thoughtful challenges, with all the time you need.</p>
+            <Link to="/mind-lab">Enter Mind Lab →</Link>
+          </div>
+        </div>
+      </section>
 
       <section className="relative mx-auto max-w-6xl px-4 py-14">
         <div className="mb-8 flex items-end justify-between gap-4">

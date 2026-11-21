@@ -13,9 +13,12 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as GradesRouteImport } from './routes/grades'
 import { Route as HelperRouteImport } from './routes/helper'
+import { Route as LittleExplorersRouteImport } from './routes/little-explorers'
+import { Route as MindLabRouteImport } from './routes/mind-lab'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as CategoriesCategoryRouteImport } from './routes/categories.$category'
+import { Route as GamesGameRouteImport } from './routes/games.$game'
 import { Route as LearnModuleIndexRouteImport } from './routes/learn.$module.index'
 import { Route as LearnModuleStepRouteImport } from './routes/learn.$module.$step'
 
@@ -39,6 +42,16 @@ const HelperRoute = HelperRouteImport.update({
   path: '/helper',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LittleExplorersRoute = LittleExplorersRouteImport.update({
+  id: '/little-explorers',
+  path: '/little-explorers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MindLabRoute = MindLabRouteImport.update({
+  id: '/mind-lab',
+  path: '/mind-lab',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RoadmapRoute = RoadmapRouteImport.update({
   id: '/roadmap',
   path: '/roadmap',
@@ -52,6 +65,11 @@ const ApiChatRoute = ApiChatRouteImport.update({
 const CategoriesCategoryRoute = CategoriesCategoryRouteImport.update({
   id: '/categories/$category',
   path: '/categories/$category',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesGameRoute = GamesGameRouteImport.update({
+  id: '/games/$game',
+  path: '/games/$game',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LearnModuleIndexRoute = LearnModuleIndexRouteImport.update({
@@ -70,9 +88,12 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRoute
   '/grades': typeof GradesRoute
   '/helper': typeof HelperRoute
+  '/little-explorers': typeof LittleExplorersRoute
+  '/mind-lab': typeof MindLabRoute
   '/roadmap': typeof RoadmapRoute
   '/api/chat': typeof ApiChatRoute
   '/categories/$category': typeof CategoriesCategoryRoute
+  '/games/$game': typeof GamesGameRoute
   '/learn/$module/$step': typeof LearnModuleStepRoute
   '/learn/$module/': typeof LearnModuleIndexRoute
 }
@@ -81,9 +102,12 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardRoute
   '/grades': typeof GradesRoute
   '/helper': typeof HelperRoute
+  '/little-explorers': typeof LittleExplorersRoute
+  '/mind-lab': typeof MindLabRoute
   '/roadmap': typeof RoadmapRoute
   '/api/chat': typeof ApiChatRoute
   '/categories/$category': typeof CategoriesCategoryRoute
+  '/games/$game': typeof GamesGameRoute
   '/learn/$module/$step': typeof LearnModuleStepRoute
   '/learn/$module': typeof LearnModuleIndexRoute
 }
@@ -93,9 +117,12 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRoute
   '/grades': typeof GradesRoute
   '/helper': typeof HelperRoute
+  '/little-explorers': typeof LittleExplorersRoute
+  '/mind-lab': typeof MindLabRoute
   '/roadmap': typeof RoadmapRoute
   '/api/chat': typeof ApiChatRoute
   '/categories/$category': typeof CategoriesCategoryRoute
+  '/games/$game': typeof GamesGameRoute
   '/learn/$module/$step': typeof LearnModuleStepRoute
   '/learn/$module/': typeof LearnModuleIndexRoute
 }
@@ -106,9 +133,12 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/grades'
     | '/helper'
+    | '/little-explorers'
+    | '/mind-lab'
     | '/roadmap'
     | '/api/chat'
     | '/categories/$category'
+    | '/games/$game'
     | '/learn/$module/$step'
     | '/learn/$module/'
   fileRoutesByTo: FileRoutesByTo
@@ -117,9 +147,12 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/grades'
     | '/helper'
+    | '/little-explorers'
+    | '/mind-lab'
     | '/roadmap'
     | '/api/chat'
     | '/categories/$category'
+    | '/games/$game'
     | '/learn/$module/$step'
     | '/learn/$module'
   id:
@@ -128,9 +161,12 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/grades'
     | '/helper'
+    | '/little-explorers'
+    | '/mind-lab'
     | '/roadmap'
     | '/api/chat'
     | '/categories/$category'
+    | '/games/$game'
     | '/learn/$module/$step'
     | '/learn/$module/'
   fileRoutesById: FileRoutesById
@@ -140,9 +176,12 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRoute
   GradesRoute: typeof GradesRoute
   HelperRoute: typeof HelperRoute
+  LittleExplorersRoute: typeof LittleExplorersRoute
+  MindLabRoute: typeof MindLabRoute
   RoadmapRoute: typeof RoadmapRoute
   ApiChatRoute: typeof ApiChatRoute
   CategoriesCategoryRoute: typeof CategoriesCategoryRoute
+  GamesGameRoute: typeof GamesGameRoute
   LearnModuleStepRoute: typeof LearnModuleStepRoute
   LearnModuleIndexRoute: typeof LearnModuleIndexRoute
 }
@@ -177,6 +216,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HelperRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/little-explorers': {
+      id: '/little-explorers'
+      path: '/little-explorers'
+      fullPath: '/little-explorers'
+      preLoaderRoute: typeof LittleExplorersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mind-lab': {
+      id: '/mind-lab'
+      path: '/mind-lab'
+      fullPath: '/mind-lab'
+      preLoaderRoute: typeof MindLabRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/roadmap': {
       id: '/roadmap'
       path: '/roadmap'
@@ -196,6 +249,13 @@ declare module '@tanstack/react-router' {
       path: '/categories/$category'
       fullPath: '/categories/$category'
       preLoaderRoute: typeof CategoriesCategoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/$game': {
+      id: '/games/$game'
+      path: '/games/$game'
+      fullPath: '/games/$game'
+      preLoaderRoute: typeof GamesGameRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/learn/$module/': {
@@ -220,9 +280,12 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRoute,
   GradesRoute: GradesRoute,
   HelperRoute: HelperRoute,
+  LittleExplorersRoute: LittleExplorersRoute,
+  MindLabRoute: MindLabRoute,
   RoadmapRoute: RoadmapRoute,
   ApiChatRoute: ApiChatRoute,
   CategoriesCategoryRoute: CategoriesCategoryRoute,
+  GamesGameRoute: GamesGameRoute,
   LearnModuleStepRoute: LearnModuleStepRoute,
   LearnModuleIndexRoute: LearnModuleIndexRoute,
 }
