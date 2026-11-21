@@ -1,5 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, BookOpen, Check } from "lucide-react";
+import { PageBackLink, PageTitle } from "@/components/layout/PageTitle";
+import { getCategory } from "@/content/categories";
 import { getModule } from "@/content/modules";
 import { STEPS } from "@/content/types";
 import { useProgress } from "@/lib/progress";
@@ -30,17 +32,26 @@ const EMOJI = { lesson: "📖", practice: "✏️", quiz: "🧠", game: "🎯", 
 function ModuleOverview() {
   const { module } = Route.useParams();
   const m = getModule(module)!;
+  const category = getCategory(m.category);
   const { t, modules } = useProgress();
   const done = modules[m.id]?.done ?? [];
   const p = moduleProgress(done);
   const next = nextStep(done) ?? "lesson";
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10">
-      <p className="text-sm font-bold uppercase text-primary">🪙 {t({ en: "Learning journey", es: "Recorrido de aprendizaje" })}</p>
-      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">{t(m.title)}</h1>
-      <p className="mt-3 max-w-2xl text-lg text-muted-foreground">{t(m.summary)}</p>
-      <div className="mt-6 flex flex-wrap gap-2">
+    <div className="interior-frame interior-frame-reading">
+      <PageTitle
+        title={t(m.title)}
+        icon={<BookOpen />}
+        eyebrow={t({ en: "Learning journey", es: "Recorrido de aprendizaje" })}
+        description={t(m.summary)}
+        back={category && (
+          <PageBackLink to="/categories/$category" params={{ category: category.slug }}>
+            {t(category.title)}
+          </PageBackLink>
+        )}
+      />
+      <div className="flex flex-wrap gap-2">
         {m.skills.map((s) => (
           <span key={s.en} className="rounded-full bg-accent px-3 py-1 text-sm font-semibold text-accent-foreground">{t(s)}</span>
         ))}
@@ -74,7 +85,7 @@ function ModuleOverview() {
       <Link
         to="/learn/$module/$step"
         params={{ module: m.id, step: next }}
-        className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 font-extrabold text-primary-foreground shadow-pop"
+        className="page-action mt-8 shadow-pop"
       >
         {p.done ? t(UI.continue) : t(UI.startModule)}: {t(STEP_LABELS[next])} <ArrowRight className="size-5" />
       </Link>

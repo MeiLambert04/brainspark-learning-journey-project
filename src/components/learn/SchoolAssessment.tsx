@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { questionSteps, SparkyCoach } from "./SparkyCoach";
 
 const primary =
-  "rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground disabled:opacity-40";
+  "page-action";
 
 type Result = { correct: number; total: number; percent: number; passed: boolean };
 

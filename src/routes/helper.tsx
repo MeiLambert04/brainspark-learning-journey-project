@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
+import { Bot } from "lucide-react";
 import { useState } from "react";
 import { useProgress } from "@/lib/progress";
 import { COLORS, DEFAULT_OUTFIT, EXTRAS, EYES, HATS, TIPS, useOutfit, type Outfit } from "@/lib/helper";
 import { HelperAvatar } from "@/components/brand/Helper";
 import { HelperChat } from "@/components/brand/HelperChat";
+import { PageTitle } from "@/components/layout/PageTitle";
 import type { L } from "@/content/types";
 import { cn } from "@/lib/utils";
 
@@ -53,18 +55,20 @@ function HelperPage() {
   const pick = (k: keyof Outfit) => (id: string) => set({ [k]: id });
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="text-3xl font-bold sm:text-4xl">{t({ en: "My helper & wardrobe", es: "Mi ayudante y su armario" })}</h1>
-      <p className="mt-2 max-w-xl text-muted-foreground">{t({ en: "Dress up your helper in your own style. It saves on this device.", es: "Viste a tu ayudante con tu propio estilo. Se guarda en este dispositivo." })}</p>
-
-      <div className="mt-8 grid gap-8 md:grid-cols-[1fr_1.2fr]">
+    <div className="interior-frame">
+      <PageTitle
+        title={t({ en: "My helper & wardrobe", es: "Mi ayudante y su armario" })}
+        icon={<Bot />}
+        description={t({ en: "Dress up your helper in your own style. It saves on this device.", es: "Viste a tu ayudante con tu propio estilo. Se guarda en este dispositivo." })}
+      />
+      <div className="grid gap-6 md:grid-cols-[1fr_1.2fr]">
         <div className="rounded-3xl border border-border bg-card p-6 text-center">
-          <HelperAvatar outfit={outfit} className="mx-auto h-64 w-auto" />
+          <HelperAvatar outfit={outfit} className="mx-auto h-auto w-full max-w-64" />
           <p className="mt-2 font-display text-2xl font-bold">{outfit.name || "Sparky"}</p>
           <div className="mt-4 rounded-2xl bg-muted p-4 text-left">
             <p className="text-xs font-bold uppercase text-muted-foreground">{t({ en: "Helper tip", es: "Consejo" })}</p>
             <p className="mt-1">{t(TIPS[tip]!)}</p>
-            <button onClick={() => setTip((tip + 1) % TIPS.length)} className="mt-3 rounded-full bg-primary px-4 py-2 text-sm font-bold text-primary-foreground">
+            <button onClick={() => setTip((tip + 1) % TIPS.length)} className="page-action mt-3 text-sm">
               {t({ en: "Another tip", es: "Otro consejo" })}
             </button>
           </div>
@@ -77,7 +81,7 @@ function HelperPage() {
           )}
         </div>
 
-        <div className="space-y-6">
+        <div className="space-y-6 rounded-3xl border border-border bg-card p-5 sm:p-6">
           <div>
             <label htmlFor="hname" className="mb-2 block text-sm font-bold uppercase text-muted-foreground">{t({ en: "Name", es: "Nombre" })}</label>
             <input id="hname" maxLength={16} value={outfit.name} onChange={(e) => set({ name: e.target.value })}

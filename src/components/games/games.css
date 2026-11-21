@@ -6,7 +6,6 @@
   background: #0b233d;
   color: var(--cream);
   min-height: 75vh;
-  padding: 0 24px 64px;
   font-family: "Nunito Sans", sans-serif;
 }
 .bs-games * {
@@ -18,6 +17,10 @@
 .bs-games textarea,
 .bs-games select {
   font: inherit;
+}
+.bs-games .page-title-links a,
+.bs-games .page-action {
+  font-weight: 800;
 }
 .bs-games a:focus-visible,
 .bs-games button:focus-visible,
@@ -206,20 +209,6 @@
 .bs-games .bs-care-note strong {
   color: var(--cream);
 }
-.bs-games .bs-game-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 8px 0 28px;
-}
-.bs-games .bs-game-heading h1 {
-  font-size: clamp(30px, 4vw, 46px);
-  margin: 10px 0;
-}
-.bs-games .bs-game-heading p {
-  color: #d0dfe0;
-}
 .bs-games .bs-board {
   background: var(--cream);
   color: var(--ink);
@@ -246,14 +235,14 @@
   gap: 8px;
   min-height: 48px;
   padding: 10px 20px;
-  border-radius: 14px;
-  background: #153d50;
-  color: #fff8e8;
-  border: 2px solid #153d50;
+  border-radius: 999px;
+  background: var(--color-gold);
+  color: var(--color-night);
+  border: 2px solid transparent;
   font-weight: 800;
 }
 .bs-games .bs-btn:hover {
-  background: #25566a;
+  background: color-mix(in oklab, var(--color-gold), white 18%);
 }
 .bs-games .bs-btn:disabled {
   opacity: 0.5;
@@ -603,9 +592,6 @@
   }
 }
 @media (max-width: 600px) {
-  .bs-games {
-    padding: 0 14px 36px;
-  }
   .bs-games .bs-grid {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -622,12 +608,6 @@
   }
   .bs-games .bs-collection-switch a {
     padding: 10px 16px;
-  }
-  .bs-games .bs-game-heading {
-    align-items: flex-start;
-  }
-  .bs-games .bs-game-heading p {
-    font-size: 14px;
   }
   .bs-games .bs-memory {
     gap: 8px;

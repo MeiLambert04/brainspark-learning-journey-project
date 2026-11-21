@@ -47,10 +47,10 @@ export function PracticeQuestion({ q, onCorrect, coach = false }: { q: ChoiceQue
       )}
       {!coaching && <div className="mt-5 flex gap-3">
         {right ? (
-          <button onClick={onCorrect} className="rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground">{t(UI.next)}</button>
+          <button onClick={onCorrect} className="page-action">{t(UI.next)}</button>
         ) : (
           <>
-            <button disabled={pick === null} onClick={() => setChecked(true)} className="rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground disabled:opacity-40">{t(UI.check)}</button>
+            <button disabled={pick === null} onClick={() => setChecked(true)} className="page-action disabled:opacity-40">{t(UI.check)}</button>
             <button onClick={() => setShowHint(true)} className="rounded-full border-2 border-border px-5 py-3 font-bold">{t(UI.hint)}</button>
           </>
         )}

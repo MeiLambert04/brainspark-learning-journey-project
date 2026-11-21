@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Bot, Images, Palette, Route as RouteIcon, Layers, Users } from "lucide-react";
+import { Bot, Images, Palette, Route as RouteIcon, Layers, Map, Users } from "lucide-react";
+import { PageTitle } from "@/components/layout/PageTitle";
 import { useProgress } from "@/lib/progress";
 import { UI } from "@/lib/i18n";
 
@@ -27,10 +28,13 @@ const ITEMS = [
 function Roadmap() {
   const { t } = useProgress();
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12">
-      <h1 className="text-4xl font-bold sm:text-5xl">{t({ en: "What's coming next", es: "Lo que viene" })}</h1>
-      <p className="mt-3 max-w-xl text-muted-foreground">{t({ en: "These features are planned and not built yet.", es: "Estas funciones están planeadas y aún no existen." })}</p>
-      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+    <div className="interior-frame">
+      <PageTitle
+        title={t({ en: "What's coming next", es: "Lo que viene" })}
+        icon={<Map />}
+        description={t({ en: "These features are planned and not built yet.", es: "Estas funciones están planeadas y aún no existen." })}
+      />
+      <div className="grid gap-4 sm:grid-cols-2">
         {ITEMS.map((it) => (
           <div key={it.title.en} className="rounded-3xl border border-dashed border-border bg-card p-6">
             <div className="flex items-center justify-between">

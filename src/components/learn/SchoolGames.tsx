@@ -66,7 +66,7 @@ export function SchoolGame({
   return game === "number-trail" ? <NumberTrail grade={grade} /> : <ConceptMatch grade={grade} />;
 }
 
-const primary = "rounded-full bg-primary px-5 py-3 font-bold text-primary-foreground";
+const primary = "page-action";
 
 function NumberTrail({ grade }: { grade: GradeId }) {
   const { t } = useProgress();

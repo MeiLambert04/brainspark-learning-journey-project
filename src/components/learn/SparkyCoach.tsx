@@ -56,7 +56,7 @@ export function SparkyCoach({
           </button>
         )}
         <button
-          className="rounded-full bg-primary px-5 py-3 font-bold text-primary-foreground"
+          className="page-action"
           onClick={() => (index + 1 < steps.length ? setIndex(index + 1) : onFinish())}
         >
           {t(index + 1 < steps.length ? { en: "Next step", es: "Siguiente paso" } : finishLabel)}

@@ -56,7 +56,7 @@ export function HelperChat({ name, grade }: { name: string; grade: string | null
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }}
           placeholder={t({ en: "Type a question…", es: "Escribe una pregunta…" })}
           className="flex-1 resize-none rounded-xl border border-border bg-card px-3 py-2 text-sm" />
-        <button onClick={busy ? stop : send} className="self-end rounded-full bg-primary px-4 py-2 text-sm font-bold text-primary-foreground">
+        <button onClick={busy ? stop : send} className="page-action self-end text-sm">
           {busy ? t({ en: "Stop", es: "Parar" }) : t({ en: "Send", es: "Enviar" })}
         </button>
       </div>

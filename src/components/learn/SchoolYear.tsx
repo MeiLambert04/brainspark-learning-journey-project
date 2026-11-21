@@ -26,7 +26,7 @@ export function SchoolYear() {
     return (
       <section className="mt-10 rounded-3xl border border-border bg-card p-6 shadow-soft">
         <p className="font-semibold">{t({ en: "Pick your grade to see your full school year of lessons.", es: "Elige tu grado para ver tu año escolar completo de lecciones." })}</p>
-        <Link to="/grades" className="mt-4 inline-block rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground">
+        <Link to="/grades" className="page-action mt-4 text-sm">
           {t({ en: "Pick a grade", es: "Elegir grado" })}
         </Link>
       </section>
@@ -67,7 +67,7 @@ export function SchoolYear() {
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-xl font-bold">{t({ en: "Week", es: "Semana" })} {week}</h3>
         <Link to="/school/assessment/$assessment" params={{ assessment: quiz }}
-          className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 font-bold text-primary-foreground">
+          className="page-action">
           {t({ en: "Take weekly quiz", es: "Hacer la prueba semanal" })}
           {exams[quiz] !== undefined && <span>· {exams[quiz]}%</span>}
           <ArrowRight size={16} aria-hidden />

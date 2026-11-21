@@ -1,5 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
+import { ArrowRight, Clock } from "lucide-react";
+import woodlandArt from "@/assets/mind-match.jpg";
+import questArt from "@/assets/mind-lab/logic.webp";
 import { getCategory } from "@/content/categories";
 import { getModule } from "@/content/modules";
 import { BANDS } from "@/content/grades";
@@ -10,6 +12,7 @@ import { StatusBadge } from "@/components/brand/StatusBadge";
 import { moduleProgress } from "@/lib/learning";
 import { SchoolGameCards } from "@/components/learn/SchoolGames";
 import { SchoolYear } from "@/components/learn/SchoolYear";
+import { PageTitle } from "@/components/layout/PageTitle";
 
 export const Route = createFileRoute("/categories/$category")({
   loader: ({ params }) => {
@@ -35,42 +38,54 @@ function CategoryPage() {
   const mods = c.moduleIds.map(getModule).filter((m) => !!m);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
-      <Link to="/" className="inline-flex items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="size-4" /> {t(UI.home)}
-      </Link>
-      <div className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-center">
-        <span className={`grid size-20 place-items-center rounded-3xl ${c.tone.soft} ${c.tone.text}`}>
-          <CategoryIcon name={c.icon} className="size-10" />
-        </span>
-        <div>
-          <StatusBadge live={c.status === "live"} />
-          <h1 className="mt-2 text-4xl font-bold">{t(c.title)}</h1>
-          <p className={`text-lg font-semibold ${c.tone.text}`}>{t(c.line)}</p>
-        </div>
-      </div>
-      <p className="mt-4 max-w-2xl text-muted-foreground">{t(c.description)}</p>
+    <div className="interior-frame">
+      <PageTitle
+        title={t(c.title)}
+        icon={<CategoryIcon name={c.icon} />}
+        eyebrow={<StatusBadge live={c.status === "live"} className="bg-gold/15 text-gold [&>span]:bg-current" />}
+        description={
+          <>
+            <p className="font-bold text-gold">{t(c.line)}</p>
+            <p className="mt-1">{t(c.description)}</p>
+          </>
+        }
+      />
       {c.slug === "money-bitcoin" && (
         <p className="mt-4 inline-block rounded-2xl bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground">💡 {t(UI.fictional)}</p>
       )}
 
       {c.slug === "school" && <><SchoolGameCards /><SchoolYear /></>}
       {c.slug === "game-center" && (
-        <section className="mt-8 grid gap-4 sm:grid-cols-2" aria-label={t({ en: "Game collections", es: "Colecciones de juegos" })}>
-          <Link to="/little-explorers" className="card-lift rounded-3xl border border-teal-200 bg-[#edf5ea] p-5 text-[#15374a] shadow-soft">
-            <h2 className="text-xl font-bold">Little Explorers</h2>
-            <p className="mt-1 inline-flex items-center gap-2">
-              {t({ en: "Calm Play Games · Ages 4–7", es: "Juegos tranquilos · Edades 4–7" })}
-              <ArrowRight className="size-4 shrink-0" aria-hidden />
-            </p>
-          </Link>
-          <Link to="/mind-lab" className="card-lift rounded-3xl border border-border bg-card p-5 text-card-foreground shadow-soft">
-            <h2 className="text-xl font-bold">Mind Lab</h2>
-            <p className="mt-1 inline-flex items-center gap-2">
-              {t({ en: "Creative challenges · Ages 9–15", es: "Retos creativos · Edades 9–15" })}
-              <ArrowRight className="size-4 shrink-0" aria-hidden />
-            </p>
-          </Link>
+        <section className="collection-cards" aria-label={t({ en: "Game collections", es: "Colecciones de juegos" })}>
+          {([
+            {
+              to: "/little-explorers",
+              tone: "little",
+              title: "Little Explorers",
+              image: woodlandArt,
+              description: { en: "Calm Play Games · Ages 4–7", es: "Juegos tranquilos · Edades 4–7" },
+            },
+            {
+              to: "/mind-lab",
+              tone: "mind",
+              title: "Mind Lab",
+              image: questArt,
+              description: { en: "Creative challenges · Ages 9–15", es: "Retos creativos · Edades 9–15" },
+            },
+          ] as const).map(({ to, tone, title, image, description }) => (
+            <Link key={to} to={to} className={`card-lift collection-feature collection-feature-${tone}`}>
+              <img src={image} alt="" />
+              <div className="collection-feature-body">
+                <div>
+                  <h2>{title}</h2>
+                  <p>{t(description)}</p>
+                </div>
+                <span className="page-action">
+                  {t({ en: "Play", es: "Jugar" })} <ArrowRight className="size-4" aria-hidden />
+                </span>
+              </div>
+            </Link>
+          ))}
         </section>
       )}
       {mods.length > 0 && (
@@ -93,7 +108,7 @@ function CategoryPage() {
                     <h3 className="mt-1 text-xl font-bold">{t(m.title)}</h3>
                     <p className="mt-1 text-sm text-muted-foreground">{t(m.summary)}</p>
                   </div>
-                  <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground">
+                  <span className="page-action shrink-0 self-start text-sm sm:self-auto">
                     {p.done ? `${p.percent}%` : t(UI.startModule)} <ArrowRight className="size-4" />
                   </span>
                 </Link>

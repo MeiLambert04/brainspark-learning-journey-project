@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import {
-  ArrowLeft,
   ArrowRight,
   BookOpen,
   Flower2,
@@ -12,6 +11,7 @@ import {
   VolumeX,
 } from "lucide-react";
 import { useEffect, useRef, useState, type ComponentType } from "react";
+import { PageBackLink, PageTitle } from "@/components/layout/PageTitle";
 import balance from "@/assets/mind-balance.jpg";
 import breath from "@/assets/mind-breath.jpg";
 import coloring from "@/assets/mind-coloring.jpg";
@@ -209,31 +209,18 @@ export function LittleExplorersCollection() {
   const settings = usePreferences();
   return (
     <div className="bs-games bs-little bs-calm-collection">
-      <div className="bs-wrap">
-        <nav className="bs-breadcrumb" aria-label="Game navigation">
-          <Link to="/categories/$category" params={{ category: "game-center" }}>
-            <ArrowLeft size={18} className="inline" aria-hidden /> Game Center
-          </Link>
-          <Link to="/mind-lab">Mind Lab</Link>
-        </nav>
-        <header className="explorer-hero">
-          <Link to="/" className="explorer-brand">
-            <img src="/favicon.png" alt="" width={96} height={96} />
-            <span>
-              Brain<span>Spark</span>
-            </span>
-          </Link>
-          <div className="explorer-hero-heading">
-            <div className="explorer-title">
-              <Sprout aria-hidden />
-              <h1>Calm Play Games</h1>
-              <Sprout aria-hidden />
-            </div>
-            <p>
-              Little Explorers <span aria-hidden>·</span> Ages 4–7
-            </p>
-          </div>
-        </header>
+      <div className="interior-frame">
+        <PageTitle
+          title="Calm Play Games"
+          icon={<Sprout />}
+          description="Little Explorers · Ages 4–7"
+          back={
+            <PageBackLink to="/categories/$category" params={{ category: "game-center" }}>
+              Game Center
+            </PageBackLink>
+          }
+          relatedLink={<Link to="/mind-lab">Mind Lab</Link>}
+        />
         <section className="bs-grid" aria-label="Little Explorers games">
           {GAMES.filter((game) => game.collection === "calm").map((game) => {
             const { art, icon: Icon } = CARDS[game.id];
@@ -274,23 +261,19 @@ export function LittleExplorerGame({
   const settings = usePreferences();
   const { preferences } = settings;
   const { canRead, read, chime } = useExplorerAudio(preferences);
+  const { icon: Icon } = CARDS[game.id];
 
   return (
     <div className="bs-games bs-little">
-      <div className="bs-wrap">
-        <nav className="bs-breadcrumb" aria-label="Game navigation">
-          <Link to="/little-explorers">
-            <ArrowLeft size={18} className="inline" aria-hidden /> All Little Explorers games
-          </Link>
-        </nav>
-        <header className="bs-game-heading explorer-game-heading">
-          <div>
-            <h1>{game.title}</h1>
-            <p>{EXPLORER_INSTRUCTIONS[game.id]}</p>
-          </div>
-          {canRead && (
+      <div className="interior-frame interior-frame-reading">
+        <PageTitle
+          title={game.title}
+          icon={<Icon />}
+          description={EXPLORER_INSTRUCTIONS[game.id]}
+          back={<PageBackLink to="/little-explorers">All Little Explorers games</PageBackLink>}
+          actions={canRead && (
             <button
-              className="bs-btn"
+              className="page-action"
               type="button"
               disabled={preferences.quiet}
               onClick={() => read(EXPLORER_INSTRUCTIONS[game.id])}
@@ -298,7 +281,7 @@ export function LittleExplorerGame({
               <Volume2 size={20} aria-hidden /> Hear instructions
             </button>
           )}
-        </header>
+        />
         <ExplorerSettings {...settings} />
         <section
           className="bs-board"

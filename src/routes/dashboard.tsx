@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Minus, Plus } from "lucide-react";
+import { ArrowRight, BarChart3, Minus, Plus } from "lucide-react";
+import { PageTitle } from "@/components/layout/PageTitle";
 import { MODULES } from "@/content/modules";
 import { CATEGORIES } from "@/content/categories";
 import { GRADES } from "@/content/grades";
@@ -38,15 +39,18 @@ function Dashboard() {
   const nextLive = CATEGORIES.filter((c) => c.status === "soon").slice(0, 2);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="text-4xl font-bold sm:text-5xl">{t(UI.progress)}</h1>
-      <p className="mt-2 text-muted-foreground">{g ? t(g.label) : <Link to="/grades" className="font-bold text-primary underline">{t(UI.pickGrade)}</Link>}</p>
+    <div className="interior-frame">
+      <PageTitle
+        title={t(UI.progress)}
+        icon={<BarChart3 />}
+        description={g ? t(g.label) : <Link to="/grades" className="font-bold underline">{t(UI.pickGrade)}</Link>}
+      />
 
-      <div className="mt-8 grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-4 lg:grid-cols-3">
         <section className="rounded-3xl border border-border bg-card p-6 shadow-soft">
           <h2 className="text-xl font-bold">{t({ en: "Weekly goal", es: "Meta semanal" })}</h2>
-          <div className="mt-4 flex items-center gap-6">
-            <svg viewBox="0 0 120 120" className="size-32 -rotate-90" aria-label={`${thisWeek}/${weeklyGoal}`}>
+          <div className="mt-4 flex flex-wrap items-center gap-4">
+            <svg viewBox="0 0 120 120" className="size-24 shrink-0 -rotate-90 sm:size-28" aria-label={`${thisWeek}/${weeklyGoal}`}>
               <circle cx="60" cy="60" r={R} className="fill-none stroke-muted" strokeWidth="12" />
               <circle cx="60" cy="60" r={R} className="fill-none stroke-primary transition-all duration-700" strokeWidth="12" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C - (C * pct) / 100} />
             </svg>
@@ -54,8 +58,8 @@ function Dashboard() {
               <p className="font-display text-4xl font-bold">{thisWeek}<span className="text-xl text-muted-foreground">/{weeklyGoal}</span></p>
               <p className="text-sm text-muted-foreground">{t({ en: "activities this week", es: "actividades esta semana" })}</p>
               <div className="mt-3 flex items-center gap-2">
-                <button aria-label="−" onClick={() => setWeeklyGoal(Math.max(1, weeklyGoal - 1))} className="grid size-8 place-items-center rounded-full border border-border"><Minus className="size-4" /></button>
-                <button aria-label="+" onClick={() => setWeeklyGoal(Math.min(30, weeklyGoal + 1))} className="grid size-8 place-items-center rounded-full border border-border"><Plus className="size-4" /></button>
+                <button aria-label="−" onClick={() => setWeeklyGoal(Math.max(1, weeklyGoal - 1))} className="grid size-11 place-items-center rounded-full border border-border"><Minus className="size-4" /></button>
+                <button aria-label="+" onClick={() => setWeeklyGoal(Math.min(30, weeklyGoal + 1))} className="grid size-11 place-items-center rounded-full border border-border"><Plus className="size-4" /></button>
               </div>
             </div>
           </div>
@@ -72,19 +76,19 @@ function Dashboard() {
           )}
         </section>
 
-        <section className="rounded-3xl bg-secondary p-6 text-secondary-foreground shadow-soft">
-          <h2 className="text-xl font-bold">{t({ en: "Next steps", es: "Siguientes pasos" })}</h2>
+        <section className="rounded-3xl bg-night p-6 text-night-foreground shadow-soft">
+          <h2 className="text-xl font-bold text-gold">{t({ en: "Next steps", es: "Siguientes pasos" })}</h2>
           <ul className="mt-4 space-y-3">
             {upNext.map((m) => {
               const n = nextStep(modules[m.id]?.done ?? []);
               return (
                 <li key={m.id}>
                   {n ? (
-                    <Link to="/learn/$module/$step" params={{ module: m.id, step: n }} className="flex items-center justify-between gap-2 rounded-2xl bg-card/15 p-3 font-bold hover:bg-card/25">
+                    <Link to="/learn/$module/$step" params={{ module: m.id, step: n }} className="flex items-center justify-between gap-2 rounded-2xl bg-night-soft p-3 font-bold hover:bg-night-foreground/15">
                       <span>{t(STEP_LABELS[n])} · {t(m.title)}</span><ArrowRight className="size-4 shrink-0" />
                     </Link>
                   ) : (
-                    <p className="rounded-2xl bg-card/15 p-3 font-bold">✓ {t(m.title)}</p>
+                    <p className="rounded-2xl bg-night-soft p-3 font-bold">✓ {t(m.title)}</p>
                   )}
                 </li>
               );

@@ -1,6 +1,6 @@
-import { Link } from "@tanstack/react-router";
-import { ArrowLeft, Volume2, VolumeX } from "lucide-react";
+import { Compass, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState, type ComponentType } from "react";
+import { PageBackLink, PageTitle } from "@/components/layout/PageTitle";
 import type { GAMES } from "./catalog";
 import { MIND_LEVELS, type MindGameProps, type MindLevel } from "./mind-levels";
 import "./mind-lab.css";
@@ -69,17 +69,14 @@ export function MindLabGame({
 
   return (
     <div className="bs-games mind-lab">
-      <div className="bs-wrap">
-        <nav className="mind-nav" aria-label="Game navigation">
-          <Link to="/mind-lab">
-            <ArrowLeft size={18} aria-hidden /> All Mind Lab games
-          </Link>
-        </nav>
-        <header className="mind-game-heading">
-          <p>Mind Lab · Ages 9–15</p>
-          <h1>{game.title}</h1>
-          <div>{game.skill} · Untimed</div>
-        </header>
+      <div className="interior-frame interior-frame-reading">
+        <PageTitle
+          title={game.title}
+          icon={<Compass />}
+          eyebrow="Mind Lab · Ages 9–15"
+          description={`${game.skill} · Untimed`}
+          back={<PageBackLink to="/mind-lab">All Mind Lab games</PageBackLink>}
+        />
         <div className="mind-controls">
           <fieldset>
             <legend>Difficulty</legend>

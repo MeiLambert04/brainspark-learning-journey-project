@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 
 type StepProps = { m: LearningModule; onDone: (extra?: { quizScore?: number; reflections?: string[] }) => void };
 
-const primaryBtn = "rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground shadow-pop disabled:opacity-40 disabled:shadow-none";
+const primaryBtn = "page-action shadow-pop disabled:shadow-none";
 const ghostBtn = "rounded-full border-2 border-border px-5 py-3 font-bold";
 
 export function LessonStep({ m, onDone }: StepProps) {

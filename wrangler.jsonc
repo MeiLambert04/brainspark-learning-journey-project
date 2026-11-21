@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "brainspark",
+  "name": "brainspark-learning-journey-project",
   "compatibility_date": "2026-11-14",
   "workers_dev": true
 }

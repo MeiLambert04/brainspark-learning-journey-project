@@ -22,14 +22,14 @@ Deploy the generated `.output` directory to a Node.js host and run `node .output
 
 Use a Cloudflare Worker to host the site and run its server routes. Workers Builds can watch GitHub and publish changes automatically. [Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/)
 
-1. Review the deployment pull request and merge the version you want to publish to `main`. Cloudflare builds the branch on GitHub, so local edits need to be committed and pushed first.
-2. In Cloudflare, open **Workers & Pages → Create application → GitHub**. Sign in to GitHub, then grant the Cloudflare app access to `MeiLambert04/brainspark-learning-journey-project` using **Only select repositories**. If a Worker called `brainspark` already exists, open that Worker and connect the repo under **Settings → Build**. [Cloudflare GitHub integration](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/github-integration/)
+1. Commit the changes you want to publish and push them to `main` on GitHub.
+2. In Cloudflare, open **Workers & Pages**, select `brainspark-learning-journey-project`, and connect the repo under **Settings → Builds**. If GitHub asks which repositories to share with Cloudflare, select only `MeiLambert04/brainspark-learning-journey-project`. [Cloudflare GitHub integration](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/github-integration/)
 3. Enter the settings below and select **Save and Deploy**. Regular pushes to `main` will trigger a build and deploy. Enable branch previews in the Worker's build settings if you want shareable review links for other branches. [Build settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
 4. Open the `workers.dev` address Cloudflare shows under the Worker. Check the homepage, Game Center, and a direct lesson link before sharing the address. Progress saves per browser and site address, so the hosted site starts with its own progress.
 
 | Setting | Value |
 | --- | --- |
-| Worker name | `brainspark` |
+| Worker name | `brainspark-learning-journey-project` |
 | Production branch | `main` |
 | Root directory | Repository root (default) |
 | Build command | `npm run build:cloudflare` |

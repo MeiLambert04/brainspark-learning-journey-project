@@ -3,67 +3,19 @@
   color: #f3f5fe;
 }
 
-.mind-collection .bs-wrap {
-  max-width: 1250px;
+.mind-lab .page-title-panel {
+  background: linear-gradient(115deg, var(--color-night), #262449);
 }
 
-.mind-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  padding: 10px 0;
-  color: #c6d4ed;
-}
-
-.mind-nav a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 48px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.mind-intro {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: clamp(24px, 4vw, 48px);
-  margin-bottom: 24px;
-  border: 1px solid #566590;
-  border-radius: 26px;
-  background: linear-gradient(120deg, #142d47, #262449);
-}
-
-.mind-intro h1 {
-  margin: 7px 0 12px;
-}
-
-.mind-intro h1 em {
+.mind-lab .page-title h1 em {
   color: #83e0d5;
+  font-style: normal;
 }
 
-.mind-intro p:not(.mind-age) {
-  max-width: 48ch;
-  color: #d2dcef;
-  line-height: 1.6;
-}
-
-.mind-age,
-.mind-game-heading > p {
-  color: #a6e7dd;
-  font-weight: 800;
-}
-
-.mind-compass {
-  width: clamp(70px, 16vw, 170px);
-  height: auto;
-  flex: 0 0 auto;
-  margin-inline-end: clamp(0px, 3vw, 40px);
-  color: #b4a3ef;
-  stroke-width: 0.85;
+.mind-lab .page-title-icon {
+  color: #dac9ff;
+  border-color: #b4a3ef66;
+  background: #b4a3ef1a;
 }
 
 .mind-card {
@@ -110,14 +62,12 @@
   gap: 12px;
   padding: 18px;
 }
-.mind-card-heading,
-.mind-card-body > span {
+.mind-card-heading {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.mind-card-heading svg,
-.mind-card-body > span {
+.mind-card-heading svg {
   color: var(--mind-accent);
 }
 .mind-card-heading svg {
@@ -132,23 +82,10 @@
   color: #d1dcef;
   line-height: 1.5;
 }
-.mind-card-body > span {
-  justify-content: space-between;
-  min-height: 44px;
-  border-top: 1px solid #ffffff24;
-  font-weight: 800;
+.mind-card-body .page-action {
+  justify-self: start;
 }
 
-.mind-game-heading,
-.mind-controls,
-.mind-reset-note {
-  max-width: 900px;
-  margin-inline: auto;
-}
-.mind-game-heading {
-  padding: 8px 0 18px;
-}
-.mind-game-heading > div,
 .mind-reset-note {
   color: #c6d4ed;
 }
@@ -179,7 +116,7 @@
   border-radius: 11px;
   color: #f4f6ff;
 }
-.mind-controls button[aria-pressed="true"] {
+.bs-games .mind-controls button[aria-pressed="true"] {
   background: #a5e5dd;
   color: #102a3c;
   border-color: #a5e5dd;
@@ -253,13 +190,4 @@
 }
 .mind-avatar button {
   min-height: 48px;
-}
-
-@media (max-width: 500px) {
-  .mind-intro {
-    gap: 8px;
-  }
-  .mind-compass {
-    width: 60px;
-  }
 }

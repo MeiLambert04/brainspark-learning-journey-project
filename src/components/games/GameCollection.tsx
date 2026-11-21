@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import {
-  ArrowLeft,
   ArrowRight,
   BookOpenText,
   Compass,
@@ -9,6 +8,7 @@ import {
   Palette,
   Puzzle,
 } from "lucide-react";
+import { PageBackLink, PageTitle } from "@/components/layout/PageTitle";
 import logic from "@/assets/mind-lab/logic.webp";
 import design from "@/assets/mind-lab/design.webp";
 import strategy from "@/assets/mind-lab/strategy.webp";
@@ -30,27 +30,20 @@ const CARDS = {
 
 export function MindLabCollection() {
   return (
-    <div className="bs-games mind-lab mind-collection">
-      <div className="bs-wrap">
-        <nav className="mind-nav" aria-label="Game navigation">
-          <Link to="/categories/$category" params={{ category: "game-center" }}>
-            <ArrowLeft size={18} aria-hidden /> Game Center
-          </Link>
-          <Link to="/little-explorers">Little Explorers</Link>
-        </nav>
-        <header className="mind-intro">
-          <div>
-            <p className="mind-age">Ages 9–15</p>
-            <h1>
-              Mind <em>Lab</em>
-            </h1>
-            <p>
-              Crack a code, build a world, or follow a question. Choose a game and play at your own
-              pace.
-            </p>
-          </div>
-          <Compass className="mind-compass" aria-hidden />
-        </header>
+    <div className="bs-games mind-lab">
+      <div className="interior-frame">
+        <PageTitle
+          title={<>Mind <em>Lab</em></>}
+          icon={<Compass />}
+          eyebrow="Ages 9–15"
+          description="Crack a code, build a world, or follow a question. Choose a game and play at your own pace."
+          back={
+            <PageBackLink to="/categories/$category" params={{ category: "game-center" }}>
+              Game Center
+            </PageBackLink>
+          }
+          relatedLink={<Link to="/little-explorers">Little Explorers</Link>}
+        />
         <section className="bs-grid" aria-label="Mind Lab games">
           {GAMES.filter((game) => game.collection === "lab").map((game) => {
             const { art, Icon, accent } = CARDS[game.id];
@@ -70,7 +63,7 @@ export function MindLabCollection() {
                     <h2>{game.title}</h2>
                   </div>
                   <p>{game.description}</p>
-                  <span>
+                  <span className="page-action">
                     Play <ArrowRight size={18} aria-hidden />
                   </span>
                 </div>
