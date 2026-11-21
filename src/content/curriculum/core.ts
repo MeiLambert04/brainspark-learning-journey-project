@@ -1,9 +1,10 @@
 import type { BandId, ChoiceQuestion, GradeId, L, LearningModule } from "../types";
 import { bandForGrade } from "../grades";
+import { schoolChallenge as challengeProblem } from "./school-challenge";
 
 export const l = (en: string, es: string): L => ({ en, es });
 
-export type RawQ = { prompt: L; options: L[]; answer: number; explain: L };
+export type RawQ = { prompt: L; options: L[]; answer: number; explain: L; steps?: L[] };
 
 export type Unit = {
   emoji: string;
@@ -42,7 +43,7 @@ export function mc(prompt: L, correct: L, wrong: L[], explain: L, seed: number):
 
 /** Numeric multiple choice with two built-in distractors near the answer. */
 export function numQ(prompt: L, answer: number, seed: number, explain: L, extras: number[] = [], allowNegative = false): RawQ {
-  const pool = [answer + 1, answer - 1, answer + 2, ...extras];
+  const pool = [...extras, answer + 1, answer - 1, answer + 2];
   const wrong = [...new Set(pool)]
     .filter((x) => Number.isFinite(x) && x !== answer && (allowNegative || x >= 0))
     .slice(0, 2)
@@ -105,7 +106,14 @@ function hash(grade: GradeId, week: number, day: number): number {
   return week * 31 + day * 7 + (grade.charCodeAt(0) + grade.length * 100) * 101;
 }
 
-const toChoice = (q: RawQ, id: string): ChoiceQuestion => ({ id, prompt: q.prompt, options: q.options, answer: q.answer, hint: q.explain, explain: q.explain });
+const toChoice = (q: RawQ, id: string): ChoiceQuestion => ({
+  ...q, id, hint: q.steps?.[0] ?? q.explain,
+});
+
+function schoolChallenge(grade: GradeId, seed: number, week: number): RawQ {
+  const { prompt, answer, wrong, steps } = challengeProblem(grade, seed, week);
+  return { ...numQ(prompt, answer, seed, l(`${steps[1]!.en} The answer is ${answer}.`, `${steps[1]!.es} La respuesta es ${answer}.`), wrong, true), steps };
+}
 
 function buildModule(plan: GradePlan, unit: Unit, prev: Unit, week: number, day: number, band: BandId): LearningModule {
   const seed = hash(plan.grade, week, day);
@@ -114,12 +122,17 @@ function buildModule(plan: GradePlan, unit: Unit, prev: Unit, week: number, day:
   const id = `school-${plan.grade.toLowerCase()}-w${String(week).padStart(2, "0")}d${day}`;
   const focus = FOCUS[day - 1]!;
   const qs = unit.make(n);
-  const review = prev.make(n + 11).slice(0, 2);
-  const practice = qs.slice(0, 2).map((q, i) => toChoice(q, `${id}-p${i + 1}`));
+  const review = prev.make(n + 11).slice(0, 1);
+  const extension = schoolChallenge(plan.grade, n, week);
+  const warmup = [...qs.slice(0, 2), qs[day % 3 + 2]!];
+  const practice = (plan.grade === "12" && week === 1 ? [extension, ...warmup] : [...warmup, extension])
+    .map((q, i) => toChoice(q, `${id}-p${i + 1}`));
   // Quiz uses a harder spark number than practice, plus review from the last unit.
   const hard = unit.make(n + (band === "sprout" ? 1 : 4));
-  const quiz = [...hard.slice(2, 5), ...review].map((q, i) => toChoice(q, `${id}-q${i + 1}`));
-  const gameQuestions = [...quiz].reverse().map((q, i) => ({ ...q, id: `${id}-g${i + 1}` }));
+  const quiz = [...hard.slice(2, 5), ...review, schoolChallenge(plan.grade, n + 4, week)]
+    .map((q, i) => toChoice(q, `${id}-q${i + 1}`));
+  const gameQuestions = [...unit.make(n + 2).slice(1, 5), schoolChallenge(plan.grade, n + 3, week)]
+    .map((q, i) => toChoice(q, `${id}-g${i + 1}`));
   return {
     id,
     category: "school",

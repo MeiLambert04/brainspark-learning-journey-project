@@ -75,7 +75,7 @@ function StepPage() {
           <Link to="/dashboard" className="mt-6 inline-block rounded-full bg-card px-6 py-3 font-bold text-card-foreground">{t(UI.progress)}</Link>
         </div>
       ) : (
-        <Comp key={s} m={m} onDone={onDone} />
+        <Comp key={`${m.id}-${s}`} m={m} onDone={onDone} />
       )}
     </div>
   );

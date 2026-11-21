@@ -1,0 +1,420 @@
+.bs-little {
+  --cream: #fff7e6;
+  --ink: #10263e;
+  --teal: #81ded5;
+  --gold: #edc776;
+  background: radial-gradient(ellipse at 50% 0%, #102b4d 0%, #061b34 56%, #04172d 100%);
+  color: var(--cream);
+}
+
+.bs-little .bs-breadcrumb {
+  color: #e2eaf1;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding: 6px 0;
+}
+
+.bs-little .bs-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+}
+
+.bs-calm-collection .bs-wrap {
+  max-width: 1380px;
+}
+
+.explorer-hero {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  padding-block: clamp(12px, 2vw, 28px) clamp(24px, 3vw, 42px);
+}
+
+.bs-little .explorer-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1vw, 16px);
+  padding: 8px clamp(18px, 3.4vw, 56px) 8px 3px;
+  color: #fff8e9;
+  font-family: Fredoka, system-ui, sans-serif;
+  font-size: clamp(1.65rem, 3.5vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.explorer-brand img {
+  width: clamp(48px, 6vw, 94px);
+  height: auto;
+}
+
+.explorer-brand > span > span {
+  color: #42d8d7;
+}
+
+.explorer-hero-heading {
+  border-inline-start: 2px solid var(--gold);
+  padding-inline: clamp(20px, 3vw, 48px);
+  text-align: center;
+}
+
+.explorer-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.4vw, 22px);
+}
+
+.explorer-title svg {
+  width: clamp(16px, 3.5vw, 46px);
+  height: auto;
+  flex: none;
+  color: #b9d275;
+  transform: rotate(-25deg);
+}
+
+.explorer-title svg:last-child {
+  transform: scaleX(-1) rotate(-25deg);
+}
+
+.bs-little .explorer-title h1 {
+  margin: 0;
+  font:
+    700 clamp(2rem, 4.8vw, 4.6rem) / 1.08 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  text-shadow: 0 3px 8px #0006;
+}
+
+.explorer-hero-heading p {
+  width: min(100%, 33rem);
+  margin: 13px auto 0;
+  padding: 5px 13px;
+  border: 1px solid #f8db97;
+  border-radius: 999px;
+  background: linear-gradient(100deg, #ebbb5f, #ffedab 55%, #edb554);
+  color: #10263e;
+  font-size: clamp(0.86rem, 1.6vw, 1.1rem);
+  font-weight: 800;
+  letter-spacing: 0.07em;
+}
+
+.explorer-hero-heading p span {
+  margin-inline: 0.2em;
+}
+
+.explorer-settings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  margin: 22px auto 26px;
+  padding: 16px;
+  background: #fffdf8;
+  border: 1px solid #dbdccc;
+  border-radius: 20px;
+}
+
+.explorer-settings legend {
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+
+.explorer-levels,
+.explorer-sound {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.bs-little .explorer-settings .bs-option {
+  padding: 8px 14px;
+}
+
+.explorer-levels small {
+  display: block;
+  font-size: 0.82rem;
+  color: #43615e;
+}
+
+.explorer-sound button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.explorer-sound button:disabled,
+.bs-little .bs-option:disabled {
+  opacity: 0.5;
+}
+
+.bs-calm-collection .bs-grid {
+  gap: clamp(12px, 1.3vw, 22px);
+}
+
+.bs-little .explorer-card {
+  border: 3px solid transparent;
+  border-radius: clamp(20px, 2.5vw, 35px);
+  background:
+    linear-gradient(#fff1d2, #fff8e8) padding-box,
+    linear-gradient(145deg, #fff0ad 3%, #f7d481 38%, #bb8135 70%, #ffe598) border-box;
+  box-shadow: 0 7px 20px #0004;
+  text-decoration: none;
+}
+
+.bs-little .explorer-card:hover,
+.bs-little .explorer-card:focus-visible {
+  border-color: #90ded4;
+}
+
+.explorer-card-art {
+  display: grid;
+  isolation: isolate;
+  align-items: start;
+  justify-items: center;
+  overflow: hidden;
+  border-radius: inherit;
+  border-bottom-left-radius: clamp(12px, 1.5vw, 23px);
+  border-bottom-right-radius: clamp(12px, 1.5vw, 23px);
+  background: #173653;
+  aspect-ratio: 16 / 9;
+}
+
+.explorer-card-art img,
+.explorer-card-art h2 {
+  grid-area: 1 / 1;
+}
+
+.explorer-card-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.explorer-card-art h2 {
+  z-index: 1;
+  max-width: calc(100% - 20px);
+  margin-top: clamp(7px, 1.1vw, 15px);
+  padding: 5px clamp(12px, 1.7vw, 24px) 7px;
+  border: 1px solid #b68d54;
+  border-radius: 14px;
+  background: linear-gradient(#fff8e5, #f4d9a8);
+  box-shadow:
+    0 3px 9px #1b130969,
+    inset 0 1px 3px #fff9;
+  color: #102439;
+  font:
+    700 clamp(1.35rem, 2.55vw, 2.55rem) / 1.08 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.035em;
+  text-align: center;
+}
+
+.explorer-card-caption {
+  display: grid;
+  flex: 1;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(8px, 1vw, 16px);
+  padding: clamp(13px, 1.25vw, 20px);
+  min-height: 82px;
+}
+
+.explorer-card-caption p {
+  color: #192d40;
+  font-size: clamp(0.94rem, 1.3vw, 1.14rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.explorer-card-icon {
+  color: #876523;
+}
+
+.explorer-play-arrow {
+  color: #26635f;
+}
+
+.bs-little .explorer-game-heading,
+.bs-little .explorer-game-heading + .explorer-settings {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.bs-little .explorer-game-heading h1 {
+  color: var(--cream);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+}
+
+.bs-little .explorer-game-heading p {
+  color: #e2eaf1;
+}
+
+.bs-little .explorer-game-heading .bs-btn {
+  background: #f4d48c;
+  border-color: #f4d48c;
+  color: var(--ink);
+}
+
+.bs-little .bs-board {
+  border-color: var(--gold);
+}
+
+@media (max-width: 680px) {
+  .explorer-hero {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .bs-little .explorer-brand {
+    padding: 0;
+    font-size: 1.9rem;
+  }
+
+  .explorer-brand img {
+    width: 52px;
+  }
+
+  .explorer-hero-heading {
+    border-inline-start: 0;
+    padding-inline: 0;
+  }
+}
+
+.bs-little .bs-memory {
+  grid-template-columns: repeat(var(--memory-columns, 4), minmax(0, 1fr));
+}
+
+.bs-little .bs-memory button {
+  background: #e4dfc9;
+}
+
+.bs-little .bs-memory-picture,
+.bs-little .bs-memory-cover {
+  height: auto;
+  pointer-events: none;
+}
+
+.bs-little .bs-memory-picture {
+  width: min(68%, 6.5rem);
+}
+
+.bs-little .bs-memory-cover {
+  width: min(48%, 3.75rem);
+  color: #45654e;
+}
+
+.bs-little .bs-memory button[data-open="true"] {
+  background: #fffdf5;
+}
+
+.bs-little .bs-memory button[data-matched="true"] {
+  background: #d5e8da;
+}
+
+.bs-little .explorer-stack-option {
+  display: grid;
+  min-width: 76px;
+  place-items: center;
+  gap: 5px;
+}
+
+.explorer-stack-sample {
+  display: block;
+  height: 15px;
+  border: 1px solid #6f685c;
+}
+
+.bs-little .bs-puzzle {
+  grid-template-columns: repeat(var(--puzzle-columns, 3), minmax(0, 1fr));
+}
+
+.bs-little .bs-tile img {
+  position: absolute;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+.explorer-story-options {
+  display: grid;
+  gap: 12px;
+}
+
+.explorer-story-options fieldset {
+  min-width: 0;
+}
+
+.explorer-story-options legend {
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.explorer-story-options .bs-option {
+  padding: 6px 12px;
+}
+
+.explorer-choice-icon {
+  font-size: 1.5rem;
+  vertical-align: middle;
+}
+
+.explorer-breath-petals {
+  transform-box: view-box;
+  transform-origin: 50% 83%;
+  transform: scale(0.64);
+  transition: transform 3.15s ease-in-out;
+}
+
+.explorer-breath-petals[data-open="true"] {
+  transform: scale(1);
+}
+
+@media (min-width: 720px) {
+  .explorer-story-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.bs-little .bs-memory button[aria-pressed="true"] {
+  outline: 3px solid #368376;
+  outline-offset: 2px;
+}
+
+.explorer-story-choice {
+  min-width: 58px;
+}
+
+.explorer-story-icons {
+  display: flex;
+  gap: 14px;
+  font-size: 2rem;
+}
+
+.explorer-puzzle-preview {
+  width: min(170px, 40%);
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 0 auto 14px;
+}
+
+.bs-little .bs-canvas [role="button"] {
+  cursor: pointer;
+}
+
+.bs-little .bs-canvas [role="button"]:focus-visible {
+  stroke: #14756a;
+  stroke-width: 7;
+}

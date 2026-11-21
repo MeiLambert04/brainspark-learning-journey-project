@@ -8,6 +8,7 @@ import { UI } from "@/lib/i18n";
 import { CategoryIcon } from "@/components/brand/Icon";
 import { StatusBadge } from "@/components/brand/StatusBadge";
 import { moduleProgress } from "@/lib/learning";
+import { SchoolGameCards } from "@/components/learn/SchoolGames";
 import { SchoolYear } from "@/components/learn/SchoolYear";
 
 export const Route = createFileRoute("/categories/$category")({
@@ -53,7 +54,25 @@ function CategoryPage() {
         <p className="mt-4 inline-block rounded-2xl bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground">💡 {t(UI.fictional)}</p>
       )}
 
-      {c.slug === "school" && <SchoolYear />}
+      {c.slug === "school" && <><SchoolGameCards /><SchoolYear /></>}
+      {c.slug === "game-center" && (
+        <section className="mt-8 grid gap-4 sm:grid-cols-2" aria-label={t({ en: "Game collections", es: "Colecciones de juegos" })}>
+          <Link to="/little-explorers" className="card-lift rounded-3xl border border-teal-200 bg-[#edf5ea] p-5 text-[#15374a] shadow-soft">
+            <h2 className="text-xl font-bold">Little Explorers</h2>
+            <p className="mt-1 inline-flex items-center gap-2">
+              {t({ en: "Calm Play Games · Ages 4–7", es: "Juegos tranquilos · Edades 4–7" })}
+              <ArrowRight className="size-4 shrink-0" aria-hidden />
+            </p>
+          </Link>
+          <Link to="/mind-lab" className="card-lift rounded-3xl border border-border bg-card p-5 text-card-foreground shadow-soft">
+            <h2 className="text-xl font-bold">Mind Lab</h2>
+            <p className="mt-1 inline-flex items-center gap-2">
+              {t({ en: "Creative challenges · Ages 9–15", es: "Retos creativos · Edades 9–15" })}
+              <ArrowRight className="size-4 shrink-0" aria-hidden />
+            </p>
+          </Link>
+        </section>
+      )}
       {mods.length > 0 && (
         <section className="mt-10">
           <h2 className="mb-4 text-2xl font-bold">{t(UI.lessonsHere)}</h2>

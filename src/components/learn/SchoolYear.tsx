@@ -1,9 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, ClipboardList } from "lucide-react";
 import { planFor, yearFor } from "@/content/curriculum";
 import { WEEKS_PER_YEAR } from "@/content/curriculum/core";
 import { GRADES } from "@/content/grades";
+import { examsFor, finalUnlocked } from "@/content/exams";
+import { weeklyQuizId } from "@/content/school-assessments";
 import { useProgress } from "@/lib/progress";
 import { moduleProgress } from "@/lib/learning";
 import { cn } from "@/lib/utils";
@@ -17,7 +19,7 @@ const DAYS = [
 ];
 
 export function SchoolYear() {
-  const { t, grade, modules } = useProgress();
+  const { t, grade, modules, exams } = useProgress();
   const [week, setWeek] = useState(1);
   const plan = planFor(grade);
   if (!grade || !plan) {
@@ -33,6 +35,9 @@ export function SchoolYear() {
   const g = GRADES.find((x) => x.id === grade)!;
   const year = yearFor(grade);
   const days = year.slice((week - 1) * 5, week * 5);
+  const quiz = weeklyQuizId(grade, week);
+  const tests = examsFor(grade);
+  const finalReady = finalUnlocked(grade, exams);
   return (
     <section className="mt-10">
       <div className="rounded-3xl bg-secondary p-6 text-secondary-foreground">
@@ -40,7 +45,7 @@ export function SchoolYear() {
         <h2 className="mt-1 text-2xl font-bold">{plan.emoji} {t(plan.theme)}</h2>
         <p className="mt-1 opacity-90">{t(plan.themeLine)}</p>
       </div>
-      <div className="mt-6 flex gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Weeks">
+      <div className="mt-6 flex gap-2 overflow-x-auto pb-2" role="group" aria-label={t({ en: "Weeks", es: "Semanas" })}>
         {Array.from({ length: WEEKS_PER_YEAR }, (_, i) => i + 1).map((w) => {
           const done = year.slice((w - 1) * 5, w * 5).every((m) => moduleProgress(modules[m.id]?.done ?? []).percent === 100);
           return (
@@ -59,6 +64,15 @@ export function SchoolYear() {
           );
         })}
       </div>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <h3 className="text-xl font-bold">{t({ en: "Week", es: "Semana" })} {week}</h3>
+        <Link to="/school/assessment/$assessment" params={{ assessment: quiz }}
+          className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 font-bold text-primary-foreground">
+          {t({ en: "Take weekly quiz", es: "Hacer la prueba semanal" })}
+          {exams[quiz] !== undefined && <span>· {exams[quiz]}%</span>}
+          <ArrowRight size={16} aria-hidden />
+        </Link>
+      </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {days.map((m, i) => {
           const p = moduleProgress(modules[m.id]?.done ?? []);
@@ -75,6 +89,25 @@ export function SchoolYear() {
           );
         })}
       </div>
+      <section className="mt-8" aria-labelledby="school-tests">
+        <h3 id="school-tests" className="mb-3 flex items-center gap-2 text-2xl font-bold">
+          <ClipboardList size={24} aria-hidden /> {t({ en: "Unit tests & final", es: "Exámenes de unidad y final" })}
+        </h3>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {tests.map((exam) => (
+            <Link key={exam.id} to="/school/assessment/$assessment" params={{ assessment: exam.id }}
+              className="card-lift rounded-2xl border border-border bg-card p-4 shadow-soft">
+              <p className="font-bold">{t(exam.title)}</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {exam.kind === "final" && !finalReady
+                  ? t({ en: "Pass the unit tests to unlock", es: "Aprueba los exámenes de unidad para desbloquearlo" })
+                  : t({ en: `${exam.questions.length} questions · ${exam.passPercent}% to pass`, es: `${exam.questions.length} preguntas · ${exam.passPercent}% para aprobar` })}
+                {exams[exam.id] !== undefined && ` · ${t({ en: "Best", es: "Mejor" })} ${exams[exam.id]}%`}
+              </p>
+            </Link>
+          ))}
+        </div>
+      </section>
     </section>
   );
 }

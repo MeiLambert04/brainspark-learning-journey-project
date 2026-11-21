@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Lightbulb, MessageCircleQuestion, Hand, Globe2 } from "lucide-react";
-import heroAsset from "@/assets/brainspark-kids-golden.jpg.asset.json";
-const hero = heroAsset.url;
+import hero from "@/assets/brainspark-hero.webp";
 import { CATEGORIES } from "@/content/categories";
 import { GRADES } from "@/content/grades";
 import { useProgress } from "@/lib/progress";
@@ -69,14 +68,27 @@ function Index() {
               ))}
             </div>
           </div>
-          <div className="relative">
+          <div className="relative isolate overflow-hidden rounded-[2rem] shadow-soft">
             <img
               src={hero}
-              width={832}
-              height={692}
-              alt="Two kids looking up at the BrainSpark logo with a rocket, planet, plant and Bitcoin coin on a golden background"
-              className="rounded-[2rem] shadow-soft"
+              width={1374}
+              height={1145}
+              alt={t({
+                en: "Two kids discover a glowing lightbulb above a book, surrounded by a rocket, a sprout, a planet, and a Bitcoin coin.",
+                es: "Dos niños descubren una bombilla brillante sobre un libro, rodeados de un cohete, un brote, un planeta y una moneda de Bitcoin.",
+              })}
+              className="block h-auto w-full"
             />
+            <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+              <span className="hero-bulb-glow" />
+              <span className="hero-twinkle left-[13%] top-[12%] [--hero-delay:150ms]" />
+              <span className="hero-twinkle left-[36%] top-[22%] [--hero-delay:550ms]" />
+              <span className="hero-twinkle left-[67%] top-[7%] [--hero-delay:850ms]" />
+              <span className="hero-twinkle left-[79%] top-[31%] [--hero-delay:350ms]" />
+              <span className="hero-glint left-[29%] top-[10%] [--hero-delay:300ms]" />
+              <span className="hero-glint left-[87%] top-[14%] [--hero-delay:1050ms]" />
+              <span className="hero-glint left-[91%] top-[34%] [--hero-delay:1700ms]" />
+            </div>
           </div>
         </div>
       </section>

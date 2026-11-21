@@ -2,15 +2,17 @@ import { useState } from "react";
 import type { ChoiceQuestion } from "@/content/types";
 import { useProgress } from "@/lib/progress";
 import { UI } from "@/lib/i18n";
+import { SparkyCoach, questionSteps } from "./SparkyCoach";
 import { cn } from "@/lib/utils";
 
 /** Practice mode: instant feedback, hints, retry until correct. */
-export function PracticeQuestion({ q, onCorrect }: { q: ChoiceQuestion; onCorrect: () => void }) {
+export function PracticeQuestion({ q, onCorrect, coach = false }: { q: ChoiceQuestion; onCorrect: () => void; coach?: boolean }) {
   const { t } = useProgress();
   const [pick, setPick] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const right = checked && pick === q.answer;
+  const coaching = coach && checked && !right;
 
   return (
     <div className="animate-pop rounded-3xl border border-border bg-card p-6 shadow-soft">
@@ -19,7 +21,8 @@ export function PracticeQuestion({ q, onCorrect }: { q: ChoiceQuestion; onCorrec
         {q.options.map((o, i) => (
           <button
             key={i}
-            disabled={right}
+            aria-pressed={pick === i}
+            disabled={right || coaching}
             onClick={() => { setPick(i); setChecked(false); }}
             className={cn(
               "rounded-2xl border-2 px-4 py-4 text-left text-lg font-bold transition-all",
@@ -36,8 +39,13 @@ export function PracticeQuestion({ q, onCorrect }: { q: ChoiceQuestion; onCorrec
           {right ? `${t(UI.correct)} ${t(q.explain)}` : t(UI.notQuite)}
         </p>
       )}
-      {showHint && !right && <p className="mt-3 rounded-2xl bg-accent p-3 text-sm text-accent-foreground">💡 {t(q.hint)}</p>}
-      <div className="mt-5 flex gap-3">
+      {showHint && !right && !coaching && <p className="mt-3 rounded-2xl bg-accent p-3 text-sm text-accent-foreground">💡 {t(q.hint)}</p>}
+      {coaching && (
+        <SparkyCoach prompt={q.prompt} steps={questionSteps(q)}
+          finishLabel={{ en: "Back to the question", es: "Volver a la pregunta" }}
+          onFinish={() => { setPick(null); setChecked(false); setShowHint(false); }} />
+      )}
+      {!coaching && <div className="mt-5 flex gap-3">
         {right ? (
           <button onClick={onCorrect} className="rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground">{t(UI.next)}</button>
         ) : (
@@ -46,7 +54,7 @@ export function PracticeQuestion({ q, onCorrect }: { q: ChoiceQuestion; onCorrec
             <button onClick={() => setShowHint(true)} className="rounded-full border-2 border-border px-5 py-3 font-bold">{t(UI.hint)}</button>
           </>
         )}
-      </div>
+      </div>}
     </div>
   );
 }

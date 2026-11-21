@@ -1,0 +1,265 @@
+.bs-games.mind-lab {
+  background: radial-gradient(ellipse at 75% 0%, #222952, #101e38 45%, #0b162a 80%);
+  color: #f3f5fe;
+}
+
+.mind-collection .bs-wrap {
+  max-width: 1250px;
+}
+
+.mind-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 10px 0;
+  color: #c6d4ed;
+}
+
+.mind-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.mind-intro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(24px, 4vw, 48px);
+  margin-bottom: 24px;
+  border: 1px solid #566590;
+  border-radius: 26px;
+  background: linear-gradient(120deg, #142d47, #262449);
+}
+
+.mind-intro h1 {
+  margin: 7px 0 12px;
+}
+
+.mind-intro h1 em {
+  color: #83e0d5;
+}
+
+.mind-intro p:not(.mind-age) {
+  max-width: 48ch;
+  color: #d2dcef;
+  line-height: 1.6;
+}
+
+.mind-age,
+.mind-game-heading > p {
+  color: #a6e7dd;
+  font-weight: 800;
+}
+
+.mind-compass {
+  width: clamp(70px, 16vw, 170px);
+  height: auto;
+  flex: 0 0 auto;
+  margin-inline-end: clamp(0px, 3vw, 40px);
+  color: #b4a3ef;
+  stroke-width: 0.85;
+}
+
+.mind-card {
+  --mind-accent: #68ded7;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid var(--mind-accent);
+  border-radius: 22px;
+  color: #f7f8ff;
+  background: #172943;
+  box-shadow: 0 10px 32px #050b2070;
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.mind-card[data-accent="violet"] {
+  --mind-accent: #c9adfb;
+}
+.mind-card[data-accent="gold"] {
+  --mind-accent: #f3ce77;
+}
+.mind-card[data-accent="orange"] {
+  --mind-accent: #ffae83;
+}
+
+.mind-card:hover,
+.mind-card:focus-visible {
+  background: #223657;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mind-accent), transparent 65%);
+}
+
+.mind-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.mind-card-body {
+  flex: 1;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 12px;
+  padding: 18px;
+}
+.mind-card-heading,
+.mind-card-body > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mind-card-heading svg,
+.mind-card-body > span {
+  color: var(--mind-accent);
+}
+.mind-card-heading svg {
+  flex: none;
+}
+.mind-card-heading h2 {
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.mind-card-body p {
+  color: #d1dcef;
+  line-height: 1.5;
+}
+.mind-card-body > span {
+  justify-content: space-between;
+  min-height: 44px;
+  border-top: 1px solid #ffffff24;
+  font-weight: 800;
+}
+
+.mind-game-heading,
+.mind-controls,
+.mind-reset-note {
+  max-width: 900px;
+  margin-inline: auto;
+}
+.mind-game-heading {
+  padding: 8px 0 18px;
+}
+.mind-game-heading > div,
+.mind-reset-note {
+  color: #c6d4ed;
+}
+.mind-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #526589;
+  border-radius: 18px;
+  background: #172943;
+}
+.mind-controls legend {
+  margin-bottom: 7px;
+  font-weight: 800;
+}
+.mind-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.bs-games .mind-controls button {
+  min-height: 48px;
+  padding: 7px 12px;
+  border: 1px solid #7287ab;
+  border-radius: 11px;
+  color: #f4f6ff;
+}
+.mind-controls button[aria-pressed="true"] {
+  background: #a5e5dd;
+  color: #102a3c;
+  border-color: #a5e5dd;
+}
+.mind-controls small {
+  display: block;
+  font-size: 0.79rem;
+}
+.mind-sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.mind-reset-note {
+  margin-block: 8px 18px;
+  font-size: 0.85rem;
+}
+.mind-lab .bs-board {
+  --cream: #f9f6f0;
+}
+
+.mind-canvas-scroll {
+  overflow-x: auto;
+}
+.mind-lab .bs-pixel-grid {
+  grid-template-columns: repeat(var(--mind-grid-size), minmax(0, 1fr));
+  min-width: var(--mind-grid-min, 0px);
+}
+.mind-lab .bs-pixel {
+  min-height: 0;
+}
+.mind-lab .bs-field input[type="range"] {
+  min-height: 44px;
+}
+.mind-lab .mind-plots button {
+  display: grid;
+  place-items: center;
+  min-height: 54px;
+  padding: 4px;
+  aspect-ratio: 1.3;
+  border: 2px solid #96aa9d;
+  border-radius: 12px;
+  background: #dbe8d8;
+  color: #254954;
+}
+.mind-plots button[aria-pressed="true"] {
+  outline: 3px solid #7259a2;
+  outline-offset: 1px;
+}
+.mind-plots button[data-empty="true"] {
+  background: #edf2e4;
+}
+.mind-avatar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #e8edf4;
+  border-radius: 16px;
+}
+.mind-avatar svg {
+  flex: none;
+}
+.mind-avatar fieldset {
+  min-width: 0;
+}
+.mind-avatar legend {
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+.mind-avatar button {
+  min-height: 48px;
+}
+
+@media (max-width: 500px) {
+  .mind-intro {
+    gap: 8px;
+  }
+  .mind-compass {
+    width: 60px;
+  }
+}

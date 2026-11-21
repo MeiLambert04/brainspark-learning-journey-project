@@ -3,6 +3,7 @@ import type { LearningModule } from "@/content/types";
 import { useProgress } from "@/lib/progress";
 import { UI } from "@/lib/i18n";
 import { evaluateBudget, scoreQuiz } from "@/lib/learning";
+import { SchoolAssessment } from "./SchoolAssessment";
 import { PracticeQuestion } from "./QuestionCard";
 import { cn } from "@/lib/utils";
 import { Textarea } from "@/components/ui/textarea";
@@ -43,12 +44,20 @@ export function PracticeStep({ m, onDone }: StepProps) {
   return (
     <div>
       <p className="mb-3 text-sm font-bold text-muted-foreground">{i + 1} / {m.practice.length}</p>
-      <PracticeQuestion key={q.id} q={q} onCorrect={() => (i === m.practice.length - 1 ? onDone() : setI(i + 1))} />
+      <PracticeQuestion key={q.id} q={q} coach={m.category === "school"} onCorrect={() => (i === m.practice.length - 1 ? onDone() : setI(i + 1))} />
     </div>
   );
 }
 
-export function QuizStep({ m, onDone }: StepProps) {
+export function QuizStep(props: StepProps) {
+  if (props.m.category === "school") {
+    return <SchoolAssessment questions={props.m.quiz} passPercent={60}
+      onComplete={({ correct }) => props.onDone({ quizScore: correct })} />;
+  }
+  return <RegularQuizStep {...props} />;
+}
+
+function RegularQuizStep({ m, onDone }: StepProps) {
   const { t } = useProgress();
   const [answers, setAnswers] = useState<(number | null)[]>(() => m.quiz.map(() => null));
   const [result, setResult] = useState<ReturnType<typeof scoreQuiz> | null>(null);
@@ -120,7 +129,7 @@ function ChallengeStep({ m, onDone, questions }: StepProps & { questions: Learni
     <div>
       <p className="mb-4 text-muted-foreground">{t(m.game.intro)}</p>
       <p className="mb-3 text-sm font-bold">{i + 1} / {questions.length}</p>
-      <PracticeQuestion key={question.id} q={question} onCorrect={() => i === questions.length - 1 ? onDone() : setI(i + 1)} />
+      <PracticeQuestion key={question.id} q={question} coach={m.category === "school"} onCorrect={() => i === questions.length - 1 ? onDone() : setI(i + 1)} />
     </div>
   );
 }

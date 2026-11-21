@@ -19,14 +19,15 @@ describe("school year curriculum", () => {
     expect(sparkFor("sprout", 36, 5, 1)).toBeGreaterThan(sparkFor("sprout", 1, 1, 1));
   });
   it("has valid questions in every lesson", () => {
-    for (const m of YEAR) for (const q of [...m.practice, ...m.quiz]) {
-      expect(q.answer).toBeGreaterThanOrEqual(0);
-      expect(q.answer).toBeLessThan(q.options.length);
-      expect(q.options.length).toBeGreaterThanOrEqual(2);
-      const texts = q.options.map((o) => o.en);
-      expect(new Set(texts).size, `${m.id}: ${q.prompt.en} ${texts}`).toBe(texts.length);
-      for (const t of texts) expect(t, m.id).not.toMatch(/NaN|undefined|Infinity/);
-    }
+    const invalid = YEAR.flatMap((lesson) => [...lesson.practice, ...lesson.quiz].filter((q) => {
+      const english = q.options.map((option) => option.en);
+      const spanish = q.options.map((option) => option.es);
+      return q.answer < 0 || q.answer >= english.length || english.length < 2
+        || new Set(english).size !== english.length || new Set(spanish).size !== spanish.length
+        || [...english, ...spanish].some((text) => /NaN|undefined|Infinity/.test(text));
+    }).map((q) => q.id));
+    expect(invalid).toEqual([]);
+    expect(YEAR.every((lesson) => lesson.practice.some((q) => q.steps && q.steps.length >= 2))).toBe(true);
   });
   it("mixes science, history, languages and workshops into Grades 3–12", () => {
     for (const g of ["3", "6", "9", "12"] as const) {

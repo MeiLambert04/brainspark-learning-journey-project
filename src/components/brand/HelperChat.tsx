@@ -36,7 +36,10 @@ export function HelperChat({ name, grade }: { name: string; grade: string | null
       <div className="mt-2 max-h-80 space-y-2 overflow-y-auto">
         {messages.length === 0 && (
           <p className="text-sm text-muted-foreground">
-            {t({ en: "Ask me about any lesson! I explain step by step. Please don't share personal info.", es: "¡Pregúntame sobre cualquier lección! Explico paso a paso. No compartas datos personales." })}
+            {t({
+              en: "Ask me about a lesson. Your messages are sent to OpenAI. Please don't share personal information.",
+              es: "Pregúntame sobre una lección. Tus mensajes se envían a OpenAI. No compartas datos personales.",
+            })}
           </p>
         )}
         {messages.map((m) => (

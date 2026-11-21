@@ -26,6 +26,7 @@ export type ChoiceQuestion = {
   answer: number;
   hint: L;
   explain: L;
+  steps?: L[];
 };
 
 export type BudgetItem = { id: string; emoji: string; label: L; cost: number; kind: "need" | "want" };
