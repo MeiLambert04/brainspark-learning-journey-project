@@ -56,7 +56,7 @@ function Index() {
               >
                 {t(UI.start)} <ArrowRight className="size-5" />
               </Link>
-              <Link to="/grades" className="rounded-full border-2 border-gold/60 px-5 py-3.5 text-sm font-bold hover:border-gold">
+              <Link to="/grades" className="inline-flex min-h-14 items-center rounded-full border-2 border-gold/60 px-7 py-4 text-base font-extrabold hover:border-gold">
                 {g ? `${t(g.label)} · ${t(UI.changeGrade)}` : t(UI.pickGrade)}
               </Link>
             </div>
@@ -132,7 +132,9 @@ function Index() {
                 <p className="font-semibold text-gold">{t(c.line)}</p>
                 <p className="mt-2 text-sm opacity-75">{t(c.description)}</p>
               </div>
-              <ArrowRight className="mt-auto size-5 text-gold transition-transform group-hover:translate-x-1" />
+              <span className="mt-auto inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-full bg-gold px-6 py-3 text-base font-extrabold text-night shadow-pop">
+                {t({ en: "Explore", es: "Explorar" })} <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
+              </span>
             </Link>
           ))}
         </div>
