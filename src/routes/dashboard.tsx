@@ -136,12 +136,15 @@ function Dashboard() {
 
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted-foreground">🔒 {t(UI.privacy)}</p>
+        <div className="max-w-md sm:text-right">
+        <p className="mb-2 text-sm text-muted-foreground">{t({ en: "Resetting erases everything saved on this device: your grade, finished lessons, quiz and test scores, reflections and weekly goal. Your language stays the same. This cannot be undone.", es: "Reiniciar borra todo lo guardado en este dispositivo: tu grado, lecciones terminadas, puntajes de pruebas y exámenes, reflexiones y meta semanal. Tu idioma se mantiene. No se puede deshacer." })}</p>
         <button
-          onClick={() => { if (confirm(t({ en: "Erase all progress on this device?", es: "¿Borrar todo el progreso en este dispositivo?" }))) reset(); }}
+          onClick={() => { if (confirm(t({ en: "Resetting erases everything saved on this device: your grade, finished lessons, quiz and test scores, reflections and weekly goal. Your language stays the same. This cannot be undone.", es: "Reiniciar borra todo lo guardado en este dispositivo: tu grado, lecciones terminadas, puntajes de pruebas y exámenes, reflexiones y meta semanal. Tu idioma se mantiene. No se puede deshacer." }))) reset(); }}
           className="rounded-full border-2 border-destructive/40 px-5 py-2.5 text-sm font-bold text-destructive"
         >
           {t(UI.reset)}
         </button>
+        </div>
       </div>
     </div>
   );
