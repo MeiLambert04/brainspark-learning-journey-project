@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Lightbulb, MessageCircleQuestion, Hand, Globe2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import hero from "@/assets/brainspark-hero.webp";
 import { CATEGORIES } from "@/content/categories";
 import { GRADES } from "@/content/grades";
@@ -21,13 +21,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
-
-const PILLARS = [
-  { icon: Lightbulb, l: { en: "Learn it", es: "Apréndelo" } },
-  { icon: Hand, l: { en: "Try it", es: "Pruébalo" } },
-  { icon: MessageCircleQuestion, l: { en: "Question it", es: "Cuestiónalo" } },
-  { icon: Globe2, l: { en: "Use it", es: "Úsalo" } },
-];
 
 function Index() {
   const { t, grade, modules } = useProgress();
@@ -59,13 +52,6 @@ function Index() {
               <Link to="/grades" className="inline-flex min-h-14 items-center rounded-full border-2 border-gold/60 px-7 py-4 text-base font-extrabold hover:border-gold">
                 {g ? `${t(g.label)} · ${t(UI.changeGrade)}` : t(UI.pickGrade)}
               </Link>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-2">
-              {PILLARS.map((p) => (
-                <span key={p.l.en} className="inline-flex items-center gap-1.5 rounded-full bg-night-foreground/10 px-3 py-1.5 text-sm font-semibold">
-                  <p.icon className="size-4" /> {t(p.l)}
-                </span>
-              ))}
             </div>
           </div>
           <div className="relative isolate overflow-hidden rounded-[2rem] shadow-soft">
