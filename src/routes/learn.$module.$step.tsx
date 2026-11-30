@@ -1,3 +1,4 @@
+import { Progress } from "@/components/ui/progress";
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { BookOpen, ClipboardList, Gamepad2, MessageCircle, Pencil } from "lucide-react";
 import { PageBackLink, PageTitle } from "@/components/layout/PageTitle";
@@ -56,20 +57,11 @@ function StepPage() {
         icon={<Icon />}
         back={<PageBackLink to="/learn/$module" params={{ module: m.id }}>{t(m.title)}</PageBackLink>}
       />
-      <div className="mb-5 flex flex-wrap gap-1.5">
-        {STEPS.map((x) => (
-          <Link
-            key={x}
-            to="/learn/$module/$step"
-            params={{ module: m.id, step: x }}
-            className={cn(
-              "inline-flex min-h-11 items-center rounded-full px-3 text-xs font-bold",
-              x === s ? "bg-night text-gold" : done.includes(x) ? "bg-success/15 text-success" : "bg-muted text-muted-foreground",
-            )}
-          >
-            {done.includes(x) && x !== s ? "✓ " : ""}{t(STEP_LABELS[x])}
-          </Link>
-        ))}
+      <div className="mb-5">
+        <div className="mb-2 flex justify-between text-sm font-bold">
+          <span>{idx + 1}/{STEPS.length}</span><span>{Math.round((done.length / STEPS.length) * 100)}%</span>
+        </div>
+        <Progress value={(done.length / STEPS.length) * 100} className="h-3" />
       </div>
       {celebrate ? (
         <div className="animate-pop rounded-3xl bg-secondary p-10 text-center text-secondary-foreground">

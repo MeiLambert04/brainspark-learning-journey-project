@@ -61,26 +61,6 @@ function ModuleOverview() {
           <span>{p.done}/{p.total}</span><span>{p.percent}%</span>
         </div>
         <Progress value={p.percent} className="h-3" />
-        <ol className="mt-6 grid gap-3 sm:grid-cols-5">
-          {STEPS.map((s, i) => {
-            const isDone = done.includes(s);
-            return (
-              <li key={s}>
-                <Link
-                  to="/learn/$module/$step"
-                  params={{ module: m.id, step: s }}
-                  className={cn(
-                    "card-lift flex items-center gap-3 rounded-2xl border-2 p-3 sm:flex-col sm:text-center",
-                    isDone ? "border-success bg-success/10" : s === next ? "border-primary" : "border-border",
-                  )}
-                >
-                  <span className="text-2xl">{isDone ? <Check className="size-7 text-success" /> : EMOJI[s]}</span>
-                  <span className="text-sm font-bold">{i + 1}. {t(STEP_LABELS[s])}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ol>
       </div>
       <Link
         to="/learn/$module/$step"
