@@ -15,7 +15,7 @@
     "preview:cloudflare": "wrangler dev --config dist/cloudflare/server/wrangler.json",
     "build:dev": "vite build --mode development",
     "preview": "npm run start",
-    "start": "node --env-file-if-exists=.env.local .output/server/index.mjs",
+    "start": "node --env-file-if-exists=.env.local dist/server/index.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",

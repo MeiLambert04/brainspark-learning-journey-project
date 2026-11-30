@@ -22,7 +22,7 @@ export default defineConfig(({ command, mode }) => ({
       nitro(
         mode === "cloudflare"
           ? { preset: "cloudflare-module", output: { dir: "dist/cloudflare" } }
-          : { preset: "node-server" },
+          : { preset: "node-server", output: { dir: "dist" } },
       ),
     react(),
   ],

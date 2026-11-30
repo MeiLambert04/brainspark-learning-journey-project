@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep the default Nitro build output in `dist/` and the start script pointed at `dist/server/index.mjs`; Lovable deploys `dist/`, not Nitro's default `.output/`.
