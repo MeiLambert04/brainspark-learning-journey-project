@@ -61,7 +61,14 @@ function StepPage() {
         <div className="mb-2 flex justify-between text-sm font-bold">
           <span>{idx + 1}/{STEPS.length}</span><span>{Math.round((done.length / STEPS.length) * 100)}%</span>
         </div>
-        <Progress value={(done.length / STEPS.length) * 100} className="h-3" />
+        <div className="relative">
+          <Progress value={(done.length / STEPS.length) * 100} className="h-3" />
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-between px-0.5" aria-hidden>
+            {STEPS.map((x) => (
+              <span key={x} className={cn("size-2 rounded-full", x === s ? "bg-gold ring-2 ring-night" : done.includes(x) ? "bg-primary-foreground" : "bg-muted-foreground/40")} />
+            ))}
+          </div>
+        </div>
       </div>
       {celebrate ? (
         <div className="animate-pop rounded-3xl bg-secondary p-10 text-center text-secondary-foreground">
