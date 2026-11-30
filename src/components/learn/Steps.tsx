@@ -5,6 +5,7 @@ import { UI } from "@/lib/i18n";
 import { evaluateBudget, scoreQuiz } from "@/lib/learning";
 import { SchoolAssessment } from "./SchoolAssessment";
 import { PracticeQuestion } from "./QuestionCard";
+import { questionSteps, SparkyCoach } from "./SparkyCoach";
 import { cn } from "@/lib/utils";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -61,8 +62,11 @@ function RegularQuizStep({ m, onDone }: StepProps) {
   const { t } = useProgress();
   const [answers, setAnswers] = useState<(number | null)[]>(() => m.quiz.map(() => null));
   const [result, setResult] = useState<ReturnType<typeof scoreQuiz> | null>(null);
+  const [help, setHelp] = useState<number | null>(null);
 
   if (result) {
+    const missed = m.quiz.filter((q, i) => answers[i] !== q.answer);
+    const helpQ = help !== null ? missed[help] : undefined;
     return (
       <div className="animate-pop rounded-3xl border border-border bg-card p-8 text-center shadow-soft">
         <p className="text-6xl">{result.passed ? "🏆" : "💪"}</p>
@@ -81,9 +85,20 @@ function RegularQuizStep({ m, onDone }: StepProps) {
           {result.passed ? (
             <button onClick={() => onDone({ quizScore: result.correct })} className={primaryBtn}>{t(UI.finishStep)}</button>
           ) : (
-            <button onClick={() => { setResult(null); setAnswers(m.quiz.map(() => null)); }} className={primaryBtn}>{t(UI.tryAgain)}</button>
+            <>
+              <button onClick={() => { setResult(null); setHelp(null); setAnswers(m.quiz.map(() => null)); }} className={primaryBtn}>{t(UI.tryAgain)}</button>
+              <button onClick={() => setHelp(0)} className={ghostBtn}>{t(UI.needHelp)}</button>
+            </>
           )}
         </div>
+        {helpQ && (
+          <div className="text-left">
+            <p className="mt-5 font-semibold">{t(UI.helpIntro)}</p>
+            <SparkyCoach key={helpQ.id} prompt={helpQ.prompt} steps={questionSteps(helpQ)}
+              finishLabel={help! + 1 < missed.length ? { en: "Next question", es: "Siguiente pregunta" } : { en: "Finish review", es: "Terminar repaso" }}
+              onFinish={() => setHelp(help! + 1 < missed.length ? help! + 1 : null)} />
+          </div>
+        )}
       </div>
     );
   }

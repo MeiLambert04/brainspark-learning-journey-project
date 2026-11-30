@@ -21,6 +21,8 @@ export const UI = {
   next: { en: "Next", es: "Siguiente" },
   check: { en: "Check", es: "Revisar" },
   tryAgain: { en: "Try again", es: "Intentar de nuevo" },
+  needHelp: { en: "I need help", es: "Necesito ayuda" },
+  helpIntro: { en: "Seems like you need some help. Let's do it step by step.", es: "Parece que necesitas ayuda. Hagámoslo paso a paso." },
   hint: { en: "Hint", es: "Pista" },
   correct: { en: "Correct!", es: "¡Correcto!" },
   notQuite: { en: "Not quite.", es: "Casi." },

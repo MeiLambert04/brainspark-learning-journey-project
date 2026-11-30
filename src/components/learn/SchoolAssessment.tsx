@@ -81,6 +81,11 @@ export function SchoolAssessment({
                 {t(UI.tryAgain)}
               </button>
             )}
+            {!result.passed && missed.length > 0 && (
+              <button className="rounded-full border-2 border-border px-5 py-3 font-bold" onClick={() => setReview(0)}>
+                {t(UI.needHelp)}
+              </button>
+            )}
           </div>
         )}
       </div>
