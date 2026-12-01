@@ -17,6 +17,8 @@ export const Route = createFileRoute("/dashboard")({
       { property: "og:description", content: "Track your BrainSpark learning journey." },
     ],
   }),
+  validateSearch: (search: Record<string, unknown>): { tab?: "overview" | "reflections" } =>
+    search["tab"] === "reflections" ? { tab: "reflections" } : {},
   component: Dashboard,
 });
 
@@ -27,6 +29,7 @@ function weekCount(activity: { at: string }[]) {
 
 function Dashboard() {
   const { t, lang, grade, modules, activity, weeklyGoal, setWeeklyGoal, reset, hydrated } = useProgress();
+  const tab = Route.useSearch().tab ?? "overview";
   const g = GRADES.find((x) => x.id === grade);
   const thisWeek = hydrated ? weekCount(activity) : 0;
   const pct = Math.min(100, Math.round((thisWeek / weeklyGoal) * 100));
@@ -52,6 +55,15 @@ function Dashboard() {
         description={g ? t(g.label) : <Link to="/grades" className="font-bold underline">{t(UI.pickGrade)}</Link>}
       />
 
+      <div role="tablist" className="mb-5 flex gap-2">
+        {([["overview", { en: "Overview", es: "Resumen" }], ["reflections", { en: `📔 My reflections (${journal.length})`, es: `📔 Mis reflexiones (${journal.length})` }]] as const).map(([id, label]) => (
+          <Link key={id} to="/dashboard" search={{ tab: id }} role="tab" aria-selected={tab === id}
+            className={tab === id ? "rounded-full bg-primary px-5 py-2.5 font-bold text-primary-foreground" : "rounded-full border-2 border-border px-5 py-2.5 font-bold"}>
+            {t(label)}
+          </Link>
+        ))}
+      </div>
+      {tab === "overview" && (<>
       <div className="grid gap-4 lg:grid-cols-3">
         <section className="rounded-3xl border border-border bg-card p-6 shadow-soft">
           <h2 className="text-xl font-bold">{t({ en: "Weekly goal", es: "Meta semanal" })}</h2>
@@ -139,8 +151,10 @@ function Dashboard() {
           )}
         </div>
       </section>
+      </>)}
 
-      <section className="mt-6 rounded-3xl border border-border bg-card p-6 shadow-soft">
+      {tab === "reflections" && (
+      <section className="rounded-3xl border border-border bg-card p-6 shadow-soft">
         <h2 className="text-xl font-bold">📔 {t({ en: "My reflection journal", es: "Mi diario de reflexiones" })}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{t({ en: "Come back anytime to read what you wrote and see how your thinking grows.", es: "Vuelve cuando quieras para leer lo que escribiste y ver cómo crece tu forma de pensar." })}</p>
         {journal.length ? (
@@ -166,6 +180,7 @@ function Dashboard() {
           <p className="mt-4 text-sm text-muted-foreground">{t({ en: "Your reflections will appear here after you finish a Reflect step.", es: "Tus reflexiones aparecerán aquí cuando termines un paso de Reflexión." })}</p>
         )}
       </section>
+      )}
 
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted-foreground">🔒 {t(UI.privacy)}</p>
