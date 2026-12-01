@@ -35,6 +35,12 @@ function Dashboard() {
   const mine = MODULES.filter((m) => m.grades?.includes(grade ?? "K") && !modules[m.id]?.done.length).slice(0, 3);
   const journeys = started.length ? started : MODULES.filter((m) => !m.grades).slice(0, 1);
   const upNext = [...started, ...mine].slice(0, 6);
+  const journal = MODULES.flatMap((m) => {
+    const answers = modules[m.id]?.reflections?.filter((a) => a.trim()) ? modules[m.id]!.reflections! : [];
+    if (!answers.some((a) => a.trim())) return [];
+    const at = [...activity].reverse().find((a) => a.moduleId === m.id && a.step === "reflect")?.at;
+    return [{ m, answers, at }];
+  }).sort((a, b) => (b.at ?? "").localeCompare(a.at ?? ""));
   const R = 52, C = 2 * Math.PI * R;
   const nextLive = CATEGORIES.filter((c) => c.status === "soon").slice(0, 2);
 
@@ -132,6 +138,33 @@ function Dashboard() {
             <p className="mt-4 text-sm text-muted-foreground">{t({ en: "Nothing yet — start your first journey!", es: "Aún nada — ¡empieza tu primer recorrido!" })}</p>
           )}
         </div>
+      </section>
+
+      <section className="mt-6 rounded-3xl border border-border bg-card p-6 shadow-soft">
+        <h2 className="text-xl font-bold">📔 {t({ en: "My reflection journal", es: "Mi diario de reflexiones" })}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">{t({ en: "Come back anytime to read what you wrote and see how your thinking grows.", es: "Vuelve cuando quieras para leer lo que escribiste y ver cómo crece tu forma de pensar." })}</p>
+        {journal.length ? (
+          <ul className="mt-4 space-y-3">
+            {journal.map(({ m, answers, at }) => (
+              <li key={m.id} className="rounded-2xl bg-muted/60 p-4">
+                <div className="flex flex-wrap justify-between gap-2">
+                  <Link to="/learn/$module" params={{ module: m.id }} className="font-bold underline">{t(m.title)}</Link>
+                  {at && <span className="text-sm text-muted-foreground">{new Date(at).toLocaleDateString(lang === "es" ? "es" : "en", { year: "numeric", month: "short", day: "numeric" })}</span>}
+                </div>
+                <dl className="mt-2 space-y-2 text-sm">
+                  {answers.map((a, i) => a.trim() ? (
+                    <div key={i}>
+                      <dt className="font-semibold">{m.reflection[i] ? t(m.reflection[i]!) : ""}</dt>
+                      <dd className="mt-0.5 whitespace-pre-wrap">{a}</dd>
+                    </div>
+                  ) : null)}
+                </dl>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-4 text-sm text-muted-foreground">{t({ en: "Your reflections will appear here after you finish a Reflect step.", es: "Tus reflexiones aparecerán aquí cuando termines un paso de Reflexión." })}</p>
+        )}
       </section>
 
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
