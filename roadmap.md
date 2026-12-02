@@ -25,3 +25,5 @@
 - [x] More games in Game Center
 - [x] Open Nature Lab, Future World, Innovation Lab, Life Simulator
 - [x] Talk with the AI helper
+- [x] Redesign Completed Activities with real statistics, filters, and review links (thread 3f72b4b6-c33e-45f2-b2be-f0a69cb42307)
+- [x] Retain unique completions on device and verify the portfolio across screen sizes

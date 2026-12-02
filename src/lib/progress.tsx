@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import type { GradeId, L, Lang, StepId } from "@/content/types";
 import { bandForGrade } from "@/content/grades";
 import { getModule } from "@/content/modules";
+import { recordCompletion } from "./activity-portfolio";
 
 /** Only show work that belongs to the chosen grade (e.g. hide Kindergarten lessons from Grade 1–12). */
 export function belongsToGrade(moduleId: string, grade: GradeId | null): boolean {
@@ -70,7 +71,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       return {
         ...s,
         modules: { ...s.modules, [moduleId]: { ...m, ...extra, done } },
-        activity: [{ moduleId, step, at: new Date().toISOString() }, ...s.activity].slice(0, 50),
+        activity: recordCompletion(s.activity, { moduleId, step, at: new Date().toISOString() }),
       };
     });
   }, []);

@@ -11,3 +11,4 @@
 
 - Keep the default Nitro build output in `dist/` and the start script pointed at `dist/server/index.mjs`; Lovable deploys `dist/`, not Nitro's default `.output/`.
 - Keep dashboard suggestion selection in a pure helper using saved activity dates and the curriculum's year order, so recency and grade-plan sequencing can be tested independently of the UI.
+- Derive the activity portfolio from unique saved module steps and retain completion dates without a history cap; count an achievement only for a five-step completed journey, so displayed totals reflect actual device-local work.

@@ -7,6 +7,7 @@ import { useProgress } from "@/lib/progress";
 import { STEP_LABELS, UI } from "@/lib/i18n";
 import { moduleProgress, nextStep } from "@/lib/learning";
 import { dashboardNext } from "@/lib/dashboard-next";
+import { ActivityPortfolio } from "@/components/learn/ActivityPortfolio";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
@@ -123,7 +124,7 @@ function Dashboard() {
         </section>
       </div>
 
-      <section className="mt-4 grid gap-4 lg:grid-cols-2">
+      <section className="mt-4">
         <div className="rounded-3xl border border-border bg-card p-6 shadow-soft">
           <h2 className="text-xl font-bold">{t({ en: "Journeys", es: "Recorridos" })}</h2>
           {journeys.map((m) => {
@@ -137,25 +138,8 @@ function Dashboard() {
             );
           })}
         </div>
-        <div className="rounded-3xl border border-border bg-card p-6 shadow-soft">
-          <h2 className="text-xl font-bold">{t({ en: "Completed activities", es: "Actividades completadas" })}</h2>
-          {activity.length ? (
-            <ul className="mt-4 max-h-64 space-y-2 overflow-y-auto">
-              {activity.map((a, i) => {
-                const m = MODULES.find((x) => x.id === a.moduleId);
-                return (
-                  <li key={i} className="flex justify-between gap-2 rounded-xl bg-muted/60 px-3 py-2 text-sm">
-                    <span className="font-semibold">{t(STEP_LABELS[a.step])} · {m ? t(m.title) : a.moduleId}</span>
-                    <span className="shrink-0 text-muted-foreground">{new Date(a.at).toLocaleDateString(lang === "es" ? "es" : "en", { month: "short", day: "numeric" })}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            <p className="mt-4 text-sm text-muted-foreground">{t({ en: "Nothing yet — start your first journey!", es: "Aún nada — ¡empieza tu primer recorrido!" })}</p>
-          )}
-        </div>
       </section>
+      <ActivityPortfolio />
       </>)}
 
       {tab === "reflections" && (
