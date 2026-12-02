@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep the default Nitro build output in `dist/` and the start script pointed at `dist/server/index.mjs`; Lovable deploys `dist/`, not Nitro's default `.output/`.
+- Keep dashboard suggestion selection in a pure helper using saved activity dates and the curriculum's year order, so recency and grade-plan sequencing can be tested independently of the UI.

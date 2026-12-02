@@ -2,11 +2,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BarChart3, Minus, Plus } from "lucide-react";
 import { PageTitle } from "@/components/layout/PageTitle";
 import { MODULES } from "@/content/modules";
-import { CATEGORIES } from "@/content/categories";
 import { GRADES } from "@/content/grades";
 import { useProgress } from "@/lib/progress";
 import { STEP_LABELS, UI } from "@/lib/i18n";
 import { moduleProgress, nextStep } from "@/lib/learning";
+import { dashboardNext } from "@/lib/dashboard-next";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
@@ -15,6 +15,8 @@ export const Route = createFileRoute("/dashboard")({
       { name: "description", content: "See completed activities, skills practiced, weekly goals and next steps." },
       { property: "og:title", content: "My progress — BrainSpark" },
       { property: "og:description", content: "Track your BrainSpark learning journey." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   validateSearch: (search: Record<string, unknown>): { tab?: "overview" | "reflections" } =>
@@ -35,9 +37,12 @@ function Dashboard() {
   const pct = Math.min(100, Math.round((thisWeek / weeklyGoal) * 100));
   const skills = MODULES.filter((m) => (modules[m.id]?.done.length ?? 0) > 0).flatMap((m) => m.skills);
   const started = MODULES.filter((m) => modules[m.id]);
-  const mine = MODULES.filter((m) => m.grades?.includes(grade ?? "K") && !modules[m.id]?.done.length).slice(0, 3);
   const journeys = started.length ? started : MODULES.filter((m) => !m.grades).slice(0, 1);
-  const upNext = [...started, ...mine].slice(0, 6);
+  const { latest, following } = dashboardNext(grade, activity, modules);
+  const upNext = [
+    ...(latest ? [{ m: latest, label: { en: "Where you left off", es: "Donde te quedaste" } }] : []),
+    ...(following ? [{ m: following, label: { en: "Next in your grade plan", es: "Siguiente en el plan de tu grado" } }] : []),
+  ];
   const journal = MODULES.flatMap((m) => {
     const answers = modules[m.id]?.reflections?.filter((a) => a.trim()) ? modules[m.id]!.reflections! : [];
     if (!answers.some((a) => a.trim())) return [];
@@ -45,7 +50,6 @@ function Dashboard() {
     return [{ m, answers, at }];
   }).sort((a, b) => (b.at ?? "").localeCompare(a.at ?? ""));
   const R = 52, C = 2 * Math.PI * R;
-  const nextLive = CATEGORIES.filter((c) => c.status === "soon").slice(0, 2);
 
   return (
     <div className="interior-frame">
@@ -96,25 +100,26 @@ function Dashboard() {
 
         <section className="rounded-3xl bg-night p-6 text-night-foreground shadow-soft">
           <h2 className="text-xl font-bold text-gold">{t({ en: "Next steps", es: "Siguientes pasos" })}</h2>
+          <p className="mt-2 text-sm opacity-80">{t({ en: "Your most recent saved lesson comes first, then the next unfinished lesson in your grade plan. Completed lessons are skipped; if you worked outside School, we start with your first unfinished plan lesson.", es: "Primero aparece tu lección guardada más reciente, luego la siguiente lección pendiente del plan de tu grado. Se omiten las lecciones terminadas; si trabajaste fuera de Escuela, empezamos con la primera lección pendiente del plan." })}</p>
           <ul className="mt-4 space-y-3">
-            {upNext.map((m) => {
+            {upNext.map(({ m, label }) => {
               const n = nextStep(modules[m.id]?.done ?? []);
               return (
                 <li key={m.id}>
+                  <p className="mb-1 text-sm font-semibold text-gold">{t(label)}</p>
                   {n ? (
                     <Link to="/learn/$module/$step" params={{ module: m.id, step: n }} className="flex items-center justify-between gap-2 rounded-2xl bg-night-soft p-3 font-bold hover:bg-night-foreground/15">
                       <span>{t(STEP_LABELS[n])} · {t(m.title)}</span><ArrowRight className="size-4 shrink-0" />
                     </Link>
                   ) : (
-                    <p className="rounded-2xl bg-night-soft p-3 font-bold">✓ {t(m.title)}</p>
+                    <Link to="/learn/$module" params={{ module: m.id }} className="flex items-center justify-between gap-2 rounded-2xl bg-night-soft p-3 font-bold hover:bg-night-foreground/15"><span>✓ {t(m.title)}</span><ArrowRight className="size-4 shrink-0" /></Link>
                   )}
                 </li>
               );
             })}
-            {nextLive.map((c) => (
-              <li key={c.slug} className="rounded-2xl border border-dashed border-current/30 p-3 text-sm opacity-80">{t(c.title)} · {t(UI.soon)}</li>
-            ))}
           </ul>
+          {!grade && <Link to="/grades" className="mt-3 inline-block font-bold underline">{t(UI.pickGrade)}</Link>}
+          {grade && !following && <p className="mt-3 text-sm opacity-80">{t({ en: "No other unfinished lessons in your grade plan.", es: "No quedan otras lecciones pendientes en el plan de tu grado." })}</p>}
         </section>
       </div>
 
