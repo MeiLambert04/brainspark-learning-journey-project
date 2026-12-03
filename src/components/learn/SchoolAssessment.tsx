@@ -3,7 +3,7 @@ import type { ChoiceQuestion } from "@/content/types";
 import { useProgress } from "@/lib/progress";
 import { UI } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-import { questionSteps, SparkyCoach } from "./SparkyCoach";
+import { questionSteps, SparkyCoach, SparkyHint } from "./SparkyCoach";
 
 const primary =
   "page-action";
@@ -25,6 +25,7 @@ export function SchoolAssessment({
   const [answers, setAnswers] = useState<(number | null)[]>(() => questions.map(() => null));
   const [result, setResult] = useState<Result | null>(null);
   const [review, setReview] = useState(0);
+  const [asking, setAsking] = useState<string | null>(null);
 
   if (result) {
     const missed = questions.filter((question, index) => answers[index] !== question.answer);
@@ -130,6 +131,9 @@ export function SchoolAssessment({
               </button>
             ))}
           </div>
+          {asking === question.id ? <SparkyHint q={question} onClose={() => setAsking(null)} /> : (
+            <button onClick={() => setAsking(question.id)} className="mt-3 text-sm font-bold underline">{t(UI.needHelp)}</button>
+          )}
         </fieldset>
       ))}
       <button

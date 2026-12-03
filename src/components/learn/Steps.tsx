@@ -5,7 +5,7 @@ import { UI } from "@/lib/i18n";
 import { evaluateBudget, scoreQuiz } from "@/lib/learning";
 import { SchoolAssessment } from "./SchoolAssessment";
 import { PracticeQuestion } from "./QuestionCard";
-import { questionSteps, SparkyCoach } from "./SparkyCoach";
+import { questionSteps, SparkyCoach, SparkyHint } from "./SparkyCoach";
 import { cn } from "@/lib/utils";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -63,6 +63,7 @@ function RegularQuizStep({ m, onDone }: StepProps) {
   const [answers, setAnswers] = useState<(number | null)[]>(() => m.quiz.map(() => null));
   const [result, setResult] = useState<ReturnType<typeof scoreQuiz> | null>(null);
   const [help, setHelp] = useState<number | null>(null);
+  const [asking, setAsking] = useState<string | null>(null);
 
   if (result) {
     const missed = m.quiz.filter((q, i) => answers[i] !== q.answer);
@@ -121,6 +122,9 @@ function RegularQuizStep({ m, onDone }: StepProps) {
               </button>
             ))}
           </div>
+          {asking === q.id ? <SparkyHint q={q} onClose={() => setAsking(null)} /> : (
+            <button onClick={() => setAsking(q.id)} className="mt-3 text-sm font-bold underline">{t(UI.needHelp)}</button>
+          )}
         </fieldset>
       ))}
       <button disabled={answers.some((a) => a === null)} onClick={() => setResult(scoreQuiz(m.quiz, answers))} className={primaryBtn}>{t(UI.submit)}</button>

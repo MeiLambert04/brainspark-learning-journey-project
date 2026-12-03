@@ -11,8 +11,9 @@ export function PracticeQuestion({ q, onCorrect, coach = false }: { q: ChoiceQue
   const [pick, setPick] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const [showHint, setShowHint] = useState(false);
+  const [asked, setAsked] = useState(false);
   const right = checked && pick === q.answer;
-  const coaching = coach && checked && !right;
+  const coaching = (asked && !right) || (coach && checked && !right);
 
   return (
     <div className="animate-pop rounded-3xl border border-border bg-card p-6 shadow-soft">
@@ -43,7 +44,7 @@ export function PracticeQuestion({ q, onCorrect, coach = false }: { q: ChoiceQue
       {coaching && (
         <SparkyCoach prompt={q.prompt} steps={questionSteps(q)}
           finishLabel={{ en: "Back to the question", es: "Volver a la pregunta" }}
-          onFinish={() => { setPick(null); setChecked(false); setShowHint(false); }} />
+          onFinish={() => { setPick(null); setChecked(false); setShowHint(false); setAsked(false); }} />
       )}
       {!coaching && <div className="mt-5 flex gap-3">
         {right ? (
@@ -52,6 +53,7 @@ export function PracticeQuestion({ q, onCorrect, coach = false }: { q: ChoiceQue
           <>
             <button disabled={pick === null} onClick={() => setChecked(true)} className="page-action disabled:opacity-40">{t(UI.check)}</button>
             <button onClick={() => setShowHint(true)} className="rounded-full border-2 border-border px-5 py-3 font-bold">{t(UI.hint)}</button>
+            <button onClick={() => setAsked(true)} className="rounded-full border-2 border-border px-5 py-3 font-bold">{t(UI.needHelp)}</button>
           </>
         )}
       </div>}

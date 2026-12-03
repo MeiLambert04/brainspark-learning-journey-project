@@ -82,3 +82,20 @@ export function questionSteps(q: ChoiceQuestion): L[] {
     ? [reread, q.hint, q.explain, answerStep]
     : [reread, q.explain, answerStep];
 }
+
+/** Quiz help that never reveals the correct choice. */
+export function SparkyHint({ q, onClose }: { q: ChoiceQuestion; onClose: () => void }) {
+  const { t } = useProgress();
+  const [outfit] = useOutfit();
+  const tip = q.steps?.[0] ?? (q.hint.en ? q.hint : { en: "Read the question again and cross out choices that can't be right.", es: "Lee la pregunta otra vez y descarta las opciones que no pueden ser correctas." });
+  return (
+    <div className="mt-3 flex items-start gap-3 rounded-2xl border-2 border-secondary/40 bg-accent p-3 text-accent-foreground" role="status">
+      <HelperAvatar outfit={outfit} className="size-12 shrink-0" />
+      <div className="min-w-0 flex-1">
+        <p className="font-bold">{outfit.name}: {t(UI.helpIntro)}</p>
+        <p className="mt-1 text-sm">{t(tip)}</p>
+        <button className="mt-2 text-sm font-bold underline" onClick={onClose}>{t({ en: "Got it", es: "Entendido" })}</button>
+      </div>
+    </div>
+  );
+}
