@@ -20,9 +20,11 @@ export default defineConfig(({ command, mode }) => ({
     }),
     command === "build" &&
       nitro(
-        mode === "cloudflare"
-          ? { preset: "cloudflare-module", output: { dir: "dist/cloudflare" } }
-          : { preset: "node-server", output: { dir: "dist" } },
+        {
+          // Lovable loads a Worker fetch handler, not a listening Node server.
+          preset: "cloudflare-module",
+          output: { dir: mode === "cloudflare" ? "dist/cloudflare" : "dist" },
+        },
       ),
     react(),
   ],
