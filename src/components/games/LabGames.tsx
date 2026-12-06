@@ -1,3 +1,4 @@
+import { NarrationButton } from "@/components/learn/SpeakButton";
 import { useState, type CSSProperties } from "react";
 import { Droplets, House, Sprout, TreePine, UserRound } from "lucide-react";
 import {
@@ -80,7 +81,10 @@ export function LogicQuest({ level: difficulty = "explore" }: MindGameProps) {
       <h2>
         Clue {level + 1} of {puzzles.length}
       </h2>
-      <p className="bs-instruction">{puzzle.clue} Try an idea—you can always try another.</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <p className="bs-instruction">{puzzle.clue} Try an idea—you can always try another.</p>
+        <NarrationButton lang="en" text={[puzzle.clue, puzzle.sequence, ...puzzle.options].join(". ")} />
+      </div>
       <div className="bs-sequence">{puzzle.sequence}</div>
       <div className="bs-options">
         {puzzle.options.map((value) => (
@@ -246,7 +250,10 @@ export function CreateDesign({ level = "explore" }: MindGameProps) {
           Clear canvas
         </button>
       </div>
-      <p className="bs-mini-note">{prompt}</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <p className="bs-mini-note">{prompt}</p>
+        <NarrationButton lang="en" text={prompt} />
+      </div>
     </>
   );
 }
@@ -567,7 +574,10 @@ export function WordExplorer({ level: difficulty = "explore" }: MindGameProps) {
       <h2>
         Word discovery {level + 1} of {discoveries.length}
       </h2>
-      <p className="bs-instruction">{word.clue} Tap the letters in order to build the word.</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <p className="bs-instruction">{word.clue} Tap the letters in order to build the word.</p>
+        <NarrationButton lang="en" text={`${word.clue} Tap the letters in order to build the word.`} />
+      </div>
       <div
         className="bs-word-slots"
         aria-label={`Your word: ${guess || "empty"}`}
@@ -688,7 +698,10 @@ export function ScienceLab({ level = "explore" }: MindGameProps) {
   }
   return (
     <>
-      <h2>What helps a seed grow?</h2>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <h2>What helps a seed grow?</h2>
+        <NarrationButton lang="en" text="What helps a seed grow? Change one setting, then run an experiment." />
+      </div>
       <p className="bs-instruction">
         Run a simulated growing day.{" "}
         {heatEnabled
@@ -976,9 +989,10 @@ export function AdventureCreator({ level = "explore" }: MindGameProps) {
           </fieldset>
         </div>
       </div>
-      <p className="bs-story-text" aria-live="polite">
-        {current.text}
-      </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <p className="bs-story-text min-w-0 flex-1" aria-live="polite">{current.text}</p>
+        <NarrationButton lang="en" text={[current.text, ...current.options.map((option) => option.label)].join(". ")} />
+      </div>
       {current.ending ? (
         <>
           <h2>

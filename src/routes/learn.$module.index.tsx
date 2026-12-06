@@ -32,7 +32,8 @@ const EMOJI = { lesson: "📖", practice: "✏️", quiz: "🧠", game: "🎯", 
 function ModuleOverview() {
   const { module } = Route.useParams();
   const m = getModule(module)!;
-  const category = getCategory(m.category);
+  const reading = getCategory("early-reading");
+  const category = reading?.moduleIds.includes(m.id) ? reading : getCategory(m.category);
   const { t, modules } = useProgress();
   const done = modules[m.id]?.done ?? [];
   const p = moduleProgress(done);

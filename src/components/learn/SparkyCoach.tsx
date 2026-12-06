@@ -4,6 +4,7 @@ import type { ChoiceQuestion, L } from "@/content/types";
 import { useOutfit } from "@/lib/helper";
 import { useProgress } from "@/lib/progress";
 import { UI } from "@/lib/i18n";
+import { SpeakButton } from "./SpeakButton";
 
 export function SparkyCoach({
   prompt,
@@ -33,7 +34,10 @@ export function SparkyCoach({
           <h3 ref={heading} tabIndex={-1} className="text-xl font-bold outline-none">
             {t({ en: "Sparky’s walkthrough", es: "Guía paso a paso de Sparky" })}
           </h3>
-          <p className="mt-1 text-sm">{t(prompt)}</p>
+          <div className="mt-1 flex flex-wrap items-start gap-2">
+            <p className="min-w-0 flex-1 text-sm">{t(prompt)}</p>
+            <SpeakButton text={t(prompt)} />
+          </div>
         </div>
       </div>
       <div

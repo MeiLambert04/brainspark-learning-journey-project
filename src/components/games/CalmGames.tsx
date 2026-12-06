@@ -1,3 +1,4 @@
+import { NarrationButton } from "@/components/learn/SpeakButton";
 import { useRef, useState, type CSSProperties } from "react";
 import {
   createLucideIcon,
@@ -555,16 +556,19 @@ export function StoryBuilder({ level = "trail" }: ExplorerGameProps) {
         <p>{story}</p>
       </div>
       {level === "trail" && (
-        <label className="bs-field">
-          What happened next?
-          <textarea
-            rows={3}
-            maxLength={1000}
-            value={ending}
-            onChange={(event) => setEnding(event.target.value)}
-            placeholder="They decided to…"
-          />
-        </label>
+        <div className="flex flex-wrap items-start gap-3">
+          <label className="bs-field min-w-0 flex-1">
+            What happened next?
+            <textarea
+              rows={3}
+              maxLength={1000}
+              value={ending}
+              onChange={(event) => setEnding(event.target.value)}
+              placeholder="They decided to…"
+            />
+          </label>
+          <NarrationButton lang="en" text="What happened next?" />
+        </div>
       )}
       <div className="bs-actions">
         <button className="bs-btn" onClick={() => download(story, "my-brainspark-story.txt")}>

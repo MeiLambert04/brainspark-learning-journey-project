@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { questionNarration } from "@/lib/read-aloud";
+import { SpeakButton } from "./SpeakButton";
 import type { ChoiceQuestion } from "@/content/types";
 import { useProgress } from "@/lib/progress";
 import { UI } from "@/lib/i18n";
@@ -21,7 +23,7 @@ export function SchoolAssessment({
   onSubmit?: (result: Result) => void;
   onComplete?: (result: Result) => void;
 }) {
-  const { t } = useProgress();
+  const { t, lang } = useProgress();
   const [answers, setAnswers] = useState<(number | null)[]>(() => questions.map(() => null));
   const [result, setResult] = useState<Result | null>(null);
   const [review, setReview] = useState(0);
@@ -107,9 +109,12 @@ export function SchoolAssessment({
           className="rounded-3xl border border-border bg-card p-5 shadow-soft"
         >
           <legend className="sr-only">{t(question.prompt)}</legend>
-          <p className="font-display text-lg font-bold">
-            {index + 1}. {t(question.prompt)}
-          </p>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <p className="min-w-0 flex-1 font-display text-lg font-bold">
+              {index + 1}. {t(question.prompt)}
+            </p>
+            <SpeakButton text={questionNarration(question, lang)} />
+          </div>
           <div className="mt-3 flex flex-wrap gap-2">
             {question.options.map((option, choice) => (
               <button

@@ -12,6 +12,7 @@ import { StatusBadge } from "@/components/brand/StatusBadge";
 import { moduleProgress } from "@/lib/learning";
 import { SchoolGameCards } from "@/components/learn/SchoolGames";
 import { SchoolYear } from "@/components/learn/SchoolYear";
+import { HandsOnProjects } from "@/components/learn/HandsOnProjects";
 import { PageTitle } from "@/components/layout/PageTitle";
 
 export const Route = createFileRoute("/categories/$category")({
@@ -54,7 +55,21 @@ function CategoryPage() {
         <p className="mt-4 inline-block rounded-2xl bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground">💡 {t(UI.fictional)}</p>
       )}
 
-      {c.slug === "school" && <><SchoolGameCards /><SchoolYear /></>}
+      {c.slug === "school" && (
+        <>
+          <nav aria-label={t({ en: "More ways to learn", es: "Más maneras de aprender" })} className="mt-6 flex flex-wrap gap-3">
+            <Link to="/categories/$category" params={{ category: "early-reading" }} className="page-action">
+              {t({ en: "Early Reading · Ages 4–7", es: "Primeras lecturas · Edades 4–7" })}
+            </Link>
+            <Link to="/categories/$category" params={{ category: "hands-on-projects" }} className="page-action">
+              {t({ en: "Hands-on Projects", es: "Proyectos prácticos" })}
+            </Link>
+          </nav>
+          <SchoolGameCards />
+          <SchoolYear />
+        </>
+      )}
+      {c.slug === "hands-on-projects" && <HandsOnProjects />}
       {c.slug === "game-center" && (
         <section className="collection-cards" aria-label={t({ en: "Game collections", es: "Colecciones de juegos" })}>
           {([
@@ -118,7 +133,7 @@ function CategoryPage() {
         </section>
       )}
 
-      <section className="mt-10">
+      {c.upcoming.length > 0 && <section className="mt-10">
         <h2 className="mb-4 text-2xl font-bold">{t(UI.plannedHere)}</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {c.upcoming.map((u) => (
@@ -129,7 +144,7 @@ function CategoryPage() {
             </div>
           ))}
         </div>
-      </section>
+      </section>}
     </div>
   );
 }

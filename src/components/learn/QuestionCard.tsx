@@ -3,11 +3,13 @@ import type { ChoiceQuestion } from "@/content/types";
 import { useProgress } from "@/lib/progress";
 import { UI } from "@/lib/i18n";
 import { SparkyCoach, questionSteps } from "./SparkyCoach";
+import { questionNarration } from "@/lib/read-aloud";
+import { SpeakButton } from "./SpeakButton";
 import { cn } from "@/lib/utils";
 
 /** Practice mode: instant feedback, hints, retry until correct. */
 export function PracticeQuestion({ q, onCorrect, coach = false }: { q: ChoiceQuestion; onCorrect: () => void; coach?: boolean }) {
-  const { t } = useProgress();
+  const { t, lang } = useProgress();
   const [pick, setPick] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const [showHint, setShowHint] = useState(false);
@@ -17,7 +19,10 @@ export function PracticeQuestion({ q, onCorrect, coach = false }: { q: ChoiceQue
 
   return (
     <div className="animate-pop rounded-3xl border border-border bg-card p-6 shadow-soft">
-      <p className="font-display text-2xl font-bold">{t(q.prompt)}</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <p className="min-w-0 flex-1 font-display text-2xl font-bold">{t(q.prompt)}</p>
+        <SpeakButton text={questionNarration(q, lang)} />
+      </div>
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         {q.options.map((o, i) => (
           <button

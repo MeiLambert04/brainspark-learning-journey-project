@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { LearningModule } from "@/content/types";
 import { useProgress } from "@/lib/progress";
 import { UI } from "@/lib/i18n";
@@ -7,6 +7,8 @@ import { SchoolAssessment } from "./SchoolAssessment";
 import { PracticeQuestion } from "./QuestionCard";
 import { questionSteps, SparkyCoach, SparkyHint } from "./SparkyCoach";
 import { cn } from "@/lib/utils";
+import { questionNarration } from "@/lib/read-aloud";
+import { SpeakButton } from "./SpeakButton";
 import { Textarea } from "@/components/ui/textarea";
 
 type StepProps = { m: LearningModule; onDone: (extra?: { quizScore?: number; reflections?: string[] }) => void };
@@ -28,7 +30,10 @@ export function LessonStep({ m, onDone }: StepProps) {
       </div>
       <div key={i} className="animate-pop rounded-3xl border border-border bg-card p-8 shadow-soft">
         <span className="text-6xl" aria-hidden>{card.emoji}</span>
-        <h2 className="mt-4 text-3xl font-bold">{t(card.title)}</h2>
+        <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
+          <h2 className="min-w-0 flex-1 text-3xl font-bold">{t(card.title)}</h2>
+          <SpeakButton text={`${t(card.title)}. ${t(card.body)}`} />
+        </div>
         <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{t(card.body)}</p>
       </div>
       <div className="mt-6 flex gap-3">
@@ -59,7 +64,7 @@ export function QuizStep(props: StepProps) {
 }
 
 function RegularQuizStep({ m, onDone }: StepProps) {
-  const { t } = useProgress();
+  const { t, lang } = useProgress();
   const [answers, setAnswers] = useState<(number | null)[]>(() => m.quiz.map(() => null));
   const [result, setResult] = useState<ReturnType<typeof scoreQuiz> | null>(null);
   const [help, setHelp] = useState<number | null>(null);
@@ -109,7 +114,10 @@ function RegularQuizStep({ m, onDone }: StepProps) {
       {m.quiz.map((q, qi) => (
         <fieldset key={q.id} className="rounded-3xl border border-border bg-card p-5 shadow-soft">
           <legend className="sr-only">{t(q.prompt)}</legend>
-          <p className="font-display text-lg font-bold">{qi + 1}. {t(q.prompt)}</p>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <p className="min-w-0 flex-1 font-display text-lg font-bold">{qi + 1}. {t(q.prompt)}</p>
+            <SpeakButton text={questionNarration(q, lang)} />
+          </div>
           <div className="mt-3 flex flex-wrap gap-2">
             {q.options.map((o, oi) => (
               <button
@@ -216,13 +224,18 @@ function BudgetStep({ onDone, game }: StepProps & { game: Extract<LearningModule
 
 export function ReflectStep({ m, onDone }: StepProps) {
   const { t, modules } = useProgress();
+  const reflectionId = useId();
+  const moodPrompt = t({ en: "How did this feel?", es: "¿Cómo te sentiste?" });
   const [mood, setMood] = useState<string | null>(null);
   const [answers, setAnswers] = useState<string[]>(() => modules[m.id]?.reflections ?? m.reflection.map(() => ""));
   const moods = ["😕", "🙂", "😃", "🤩"];
   return (
     <div className="space-y-5">
       <div className="rounded-3xl border border-border bg-card p-6 shadow-soft">
-        <p className="font-display text-xl font-bold">{t({ en: "How did this feel?", es: "¿Cómo te sentiste?" })}</p>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <p className="font-display text-xl font-bold">{moodPrompt}</p>
+          <SpeakButton text={moodPrompt} />
+        </div>
         <div className="mt-3 flex gap-3">
           {moods.map((e) => (
             <button key={e} onClick={() => setMood(e)} aria-pressed={mood === e} className={cn("grid size-14 place-items-center rounded-2xl border-2 text-3xl", mood === e ? "border-primary bg-primary/10" : "border-border")}>{e}</button>
@@ -230,15 +243,19 @@ export function ReflectStep({ m, onDone }: StepProps) {
         </div>
       </div>
       {m.reflection.map((p, i) => (
-        <label key={p.en} className="block rounded-3xl border border-border bg-card p-6 shadow-soft">
-          <span className="font-display text-lg font-bold">{t(p)}</span>
+        <div key={p.en} className="rounded-3xl border border-border bg-card p-6 shadow-soft">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <label htmlFor={`${reflectionId}-${i}`} className="min-w-0 flex-1 font-display text-lg font-bold">{t(p)}</label>
+            <SpeakButton text={t(p)} />
+          </div>
           <Textarea
+            id={`${reflectionId}-${i}`}
             value={answers[i]}
             maxLength={400}
             onChange={(e) => setAnswers((a) => a.map((v, k) => (k === i ? e.target.value : v)))}
             className="mt-3 min-h-24 rounded-2xl"
           />
-        </label>
+        </div>
       ))}
       <p className="text-sm text-muted-foreground">🔒 {t(UI.privacy)}</p>
       <button disabled={!mood || answers.every((a) => !a.trim())} onClick={() => onDone({ reflections: answers })} className={primaryBtn}>{t(UI.save)}</button>
