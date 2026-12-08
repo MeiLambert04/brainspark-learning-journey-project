@@ -7,6 +7,8 @@ import { UI } from "@/lib/i18n";
 export const Route = createFileRoute("/roadmap")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "What's coming — BrainSpark roadmap" },
       { name: "description", content: "Planned BrainSpark features: AI tutor, creative studio, project gallery, life simulator and more." },
       { property: "og:title", content: "What's coming — BrainSpark roadmap" },

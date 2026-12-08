@@ -9,6 +9,8 @@ import { GRADES } from "@/content/grades";
 export const Route = createFileRoute("/grades")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Pick your grade — BrainSpark" },
       { name: "description", content: "Choose Kindergarten through Grade 12 and BrainSpark adapts its look and lessons to you." },
       { property: "og:title", content: "Pick your grade — BrainSpark" },

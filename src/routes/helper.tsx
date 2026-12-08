@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { createServerFn } from "@tanstack/react-start";
 import { Bot } from "lucide-react";
 import { useState } from "react";
 import { useProgress } from "@/lib/progress";
@@ -10,12 +9,7 @@ import { PageTitle } from "@/components/layout/PageTitle";
 import type { L } from "@/content/types";
 import { cn } from "@/lib/utils";
 
-const isChatAvailable = createServerFn({ method: "GET" }).handler(
-  () => Boolean(process.env["OPENAI_API_KEY"]?.trim()),
-);
-
 export const Route = createFileRoute("/helper")({
-  loader: () => isChatAvailable(),
   head: () => ({
     meta: [
       { title: "My Helper & Wardrobe — BrainSpark" },
@@ -49,7 +43,6 @@ function Row({ title, items, value, onPick }: { title: L; items: { id: string; l
 
 function HelperPage() {
   const { t, grade } = useProgress();
-  const chatAvailable = Route.useLoaderData();
   const [outfit, set] = useOutfit();
   const [tip, setTip] = useState(0);
   const pick = (k: keyof Outfit) => (id: string) => set({ [k]: id });
@@ -72,13 +65,7 @@ function HelperPage() {
               {t({ en: "Another tip", es: "Otro consejo" })}
             </button>
           </div>
-          {chatAvailable ? (
-            <HelperChat name={outfit.name || "Sparky"} grade={grade} />
-          ) : (
-            <p className="mt-4 text-sm text-muted-foreground">
-              {t({ en: "AI chat is unavailable.", es: "El chat con IA no está disponible." })}
-            </p>
-          )}
+          <HelperChat name={outfit.name || "Sparky"} grade={grade} />
         </div>
 
         <div className="space-y-6 rounded-3xl border border-border bg-card p-5 sm:p-6">

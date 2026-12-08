@@ -9,6 +9,14 @@ export const Route = createFileRoute("/school/games/$game")({
     if (!game) throw notFound();
     return game.id;
   },
+  head: ({ loaderData }) => {
+    const game = SCHOOL_GAMES.find((item) => item.id === loaderData);
+    const title = `${game?.title.en ?? "School game"} — BrainSpark`;
+    const description = game?.summary.en ?? "Play a grade-appropriate BrainSpark learning game.";
+    return { meta: [{ title }, { name: "description", content: description },
+      { property: "og:title", content: title }, { property: "og:description", content: description },
+      { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] };
+  },
   component: SchoolGamePage,
 });
 

@@ -40,7 +40,14 @@ export const Route = createFileRoute("/games/$game")({
     if (!game) throw notFound();
     return game;
   },
-  head: ({ loaderData }) => ({ meta: [{ title: `${loaderData?.title || "Games"} | BrainSpark` }] }),
+  head: ({ loaderData }) => ({ meta: [
+    { title: `${loaderData?.title || "Games"} | BrainSpark` },
+    { name: "description", content: loaderData?.description ?? "Play a BrainSpark learning game." },
+    { property: "og:title", content: `${loaderData?.title || "Games"} | BrainSpark` },
+    { property: "og:description", content: loaderData?.description ?? "Play a BrainSpark learning game." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   component: GamePage,
 });
 function GamePage() {

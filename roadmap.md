@@ -27,6 +27,7 @@
 - [x] Talk with the AI helper
 - [x] Redesign Completed Activities with real statistics, filters, and review links (thread 3f72b4b6-c33e-45f2-b2be-f0a69cb42307)
 - [x] Retain unique completions on device and verify the portfolio across screen sizes
-- [ ] Restore real AI chat with the managed AI connection
-- [ ] Add English/Spanish read-aloud controls to questions across all grades
-- [ ] Add and verify beginner reading journeys for ages 4–7
+- [x] Restore real AI chat with the managed AI connection
+- [x] Restore and verify the styled preview shown in the reported screenshot
+- [x] Add English/Spanish read-aloud controls to questions across all grades (speech dispatch tested; audible playback depends on device/browser voices)
+- [x] Add and verify beginner reading journeys for ages 4–7

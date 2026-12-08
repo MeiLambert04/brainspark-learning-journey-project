@@ -44,7 +44,7 @@ export async function helperChatResponse(request: Request): Promise<Response> {
       for await (const event of response) {
         if (event.type === "response.output_text.delta" || event.type === "response.refusal.delta") {
           writer.write({ type: "text-delta", id, delta: event.delta });
-        } else if (event.type === "response.failed" || event.type === "response.incomplete" || event.type === "error") {
+        } else if (event.type === "response.incomplete") {
           throw new Error("Sparky’s response did not finish.");
         }
       }

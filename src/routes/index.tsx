@@ -13,6 +13,8 @@ import { moduleProgress } from "@/lib/learning";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "BrainSpark — K–12 learning for the real world" },
       { name: "description", content: "Learn how the world works. Lessons, games, money skills and more for Kindergarten through Grade 12, in English and Spanish." },
       { property: "og:title", content: "BrainSpark — K–12 learning for the real world" },

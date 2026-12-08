@@ -23,6 +23,8 @@ export const Route = createFileRoute("/categories/$category")({
   },
   head: ({ loaderData }) => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: loaderData ? `${loaderData.title} — BrainSpark` : "BrainSpark" },
       { name: "description", content: loaderData?.line ?? "" },
       { property: "og:title", content: loaderData ? `${loaderData.title} — BrainSpark` : "BrainSpark" },

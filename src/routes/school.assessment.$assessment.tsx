@@ -10,6 +10,15 @@ import { useProgress } from "@/lib/progress";
 export const Route = createFileRoute("/school/assessment/$assessment")({
   loader: ({ params }) => {
     if (!getSchoolAssessment(params.assessment)) throw notFound();
+    return { id: params.assessment };
+  },
+  head: ({ loaderData }) => {
+    const exam = loaderData ? getSchoolAssessment(loaderData.id) : undefined;
+    const title = exam ? `${GRADES.find((grade) => grade.id === exam.grade)?.label.en} · ${exam.title.en} — BrainSpark` : "School assessment — BrainSpark";
+    const description = "Practice your grade's learning with a BrainSpark quiz or school-year test.";
+    return { meta: [{ title }, { name: "description", content: description },
+      { property: "og:title", content: title }, { property: "og:description", content: description },
+      { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] };
   },
   component: AssessmentPage,
 });
