@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 - Keep the default Nitro build output in `dist/` and the start script pointed at `dist/server/index.mjs`; Lovable deploys `dist/`, not Nitro's default `.output/`.
+- Set Nitro's public output to `client/` inside the selected output directory; hosting serves CSS, scripts, images, and public files from that directory, not Nitro's default `public/`.
 - Use Nitro's `cloudflare-module` preset for published builds; the hosting loader requires a Worker `fetch` export, which `node-server` does not provide.
 - Keep dashboard suggestion selection in a pure helper using saved activity dates and the curriculum's year order, so recency and grade-plan sequencing can be tested independently of the UI.
 - Derive the activity portfolio from unique saved module steps and retain completion dates without a history cap; count an achievement only for a five-step completed journey, so displayed totals reflect actual device-local work.

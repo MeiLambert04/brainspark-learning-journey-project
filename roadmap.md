@@ -31,3 +31,6 @@
 - [x] Restore and verify the styled preview shown in the reported screenshot
 - [x] Add English/Spanish read-aloud controls to questions across all grades (speech dispatch tested; audible playback depends on device/browser voices)
 - [x] Add and verify beginner reading journeys for ages 4–7
+- [ ] Restore published stylesheet, script, and image delivery without changing the design or saved progress
+- [ ] Verify interior pages, English/Spanish controls, games, and layouts across phone, tablet, and desktop
+- [ ] Verify the corrected production deployment
