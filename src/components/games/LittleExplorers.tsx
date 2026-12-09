@@ -1,3 +1,4 @@
+import { SparkQuest } from "./SparkQuest";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -245,6 +246,7 @@ export function LittleExplorersCollection() {
             );
           })}
         </section>
+        <SparkQuest />
         <ExplorerSettings {...settings} />
       </div>
     </div>
