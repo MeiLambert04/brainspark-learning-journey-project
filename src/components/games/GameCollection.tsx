@@ -1,3 +1,4 @@
+import { SparkQuest } from "./SparkQuest";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -71,6 +72,7 @@ export function MindLabCollection() {
             );
           })}
         </section>
+        <SparkQuest hard />
       </div>
     </div>
   );
