@@ -16,6 +16,7 @@ import { Route as HelperRouteImport } from './routes/helper'
 import { Route as LittleExplorersRouteImport } from './routes/little-explorers'
 import { Route as MindLabRouteImport } from './routes/mind-lab'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
+import { Route as SparkquestRouteImport } from './routes/sparkquest'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as CategoriesCategoryRouteImport } from './routes/categories.$category'
 import { Route as GamesGameRouteImport } from './routes/games.$game'
@@ -57,6 +58,11 @@ const MindLabRoute = MindLabRouteImport.update({
 const RoadmapRoute = RoadmapRouteImport.update({
   id: '/roadmap',
   path: '/roadmap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SparkquestRoute = SparkquestRouteImport.update({
+  id: '/sparkquest',
+  path: '/sparkquest',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiChatRoute = ApiChatRouteImport.update({
@@ -104,6 +110,7 @@ export interface FileRoutesByFullPath {
   '/little-explorers': typeof LittleExplorersRoute
   '/mind-lab': typeof MindLabRoute
   '/roadmap': typeof RoadmapRoute
+  '/sparkquest': typeof SparkquestRoute
   '/api/chat': typeof ApiChatRoute
   '/categories/$category': typeof CategoriesCategoryRoute
   '/games/$game': typeof GamesGameRoute
@@ -120,6 +127,7 @@ export interface FileRoutesByTo {
   '/little-explorers': typeof LittleExplorersRoute
   '/mind-lab': typeof MindLabRoute
   '/roadmap': typeof RoadmapRoute
+  '/sparkquest': typeof SparkquestRoute
   '/api/chat': typeof ApiChatRoute
   '/categories/$category': typeof CategoriesCategoryRoute
   '/games/$game': typeof GamesGameRoute
@@ -137,6 +145,7 @@ export interface FileRoutesById {
   '/little-explorers': typeof LittleExplorersRoute
   '/mind-lab': typeof MindLabRoute
   '/roadmap': typeof RoadmapRoute
+  '/sparkquest': typeof SparkquestRoute
   '/api/chat': typeof ApiChatRoute
   '/categories/$category': typeof CategoriesCategoryRoute
   '/games/$game': typeof GamesGameRoute
@@ -155,6 +164,7 @@ export interface FileRouteTypes {
     | '/little-explorers'
     | '/mind-lab'
     | '/roadmap'
+    | '/sparkquest'
     | '/api/chat'
     | '/categories/$category'
     | '/games/$game'
@@ -171,6 +181,7 @@ export interface FileRouteTypes {
     | '/little-explorers'
     | '/mind-lab'
     | '/roadmap'
+    | '/sparkquest'
     | '/api/chat'
     | '/categories/$category'
     | '/games/$game'
@@ -187,6 +198,7 @@ export interface FileRouteTypes {
     | '/little-explorers'
     | '/mind-lab'
     | '/roadmap'
+    | '/sparkquest'
     | '/api/chat'
     | '/categories/$category'
     | '/games/$game'
@@ -204,6 +216,7 @@ export interface RootRouteChildren {
   LittleExplorersRoute: typeof LittleExplorersRoute
   MindLabRoute: typeof MindLabRoute
   RoadmapRoute: typeof RoadmapRoute
+  SparkquestRoute: typeof SparkquestRoute
   ApiChatRoute: typeof ApiChatRoute
   CategoriesCategoryRoute: typeof CategoriesCategoryRoute
   GamesGameRoute: typeof GamesGameRoute
@@ -262,6 +275,13 @@ declare module '@tanstack/react-router' {
       path: '/roadmap'
       fullPath: '/roadmap'
       preLoaderRoute: typeof RoadmapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sparkquest': {
+      id: '/sparkquest'
+      path: '/sparkquest'
+      fullPath: '/sparkquest'
+      preLoaderRoute: typeof SparkquestRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/chat': {
@@ -324,6 +344,7 @@ const rootRouteChildren: RootRouteChildren = {
   LittleExplorersRoute: LittleExplorersRoute,
   MindLabRoute: MindLabRoute,
   RoadmapRoute: RoadmapRoute,
+  SparkquestRoute: SparkquestRoute,
   ApiChatRoute: ApiChatRoute,
   CategoriesCategoryRoute: CategoriesCategoryRoute,
   GamesGameRoute: GamesGameRoute,
