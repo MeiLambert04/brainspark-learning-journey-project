@@ -1,3 +1,5 @@
+import { CreativeActivities, PrivateProjectGallery } from "@/components/games/CreativeActivities";
+import { ExtraSchoolGames } from "@/components/learn/ExtraSchoolGames";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, Clock } from "lucide-react";
 import woodlandArt from "@/assets/mind-match.jpg";
@@ -68,10 +70,13 @@ function CategoryPage() {
             </Link>
           </nav>
           <SchoolGameCards />
+          <ExtraSchoolGames />
           <SchoolYear />
         </>
       )}
       {c.slug === "hands-on-projects" && <HandsOnProjects />}
+      {c.slug === "creative-studio" && <CreativeActivities />}
+      {c.slug === "project-gallery" && <PrivateProjectGallery />}
       {c.slug === "game-center" && (
         <section className="collection-cards" aria-label={t({ en: "Game collections", es: "Colecciones de juegos" })}>
           {([
