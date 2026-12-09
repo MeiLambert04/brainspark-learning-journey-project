@@ -34,3 +34,13 @@
 - [ ] Restore published stylesheet, script, and image delivery without changing the design or saved progress
 - [ ] Verify interior pages, English/Spanish controls, games, and layouts across phone, tablet, and desktop
 - [ ] Verify the corrected production deployment
+
+## SparkQuest Adventures
+- [ ] Add the adventure hub and preserve existing navigation and progress
+- [ ] Complete Young Entrepreneur with 100 fictional coins, storefront design, trading, challenges and certificate
+- [ ] Complete The Lost Island with exploration, puzzles and treasure
+- [ ] Complete Inventor’s Lab with six design experiments and private project saves
+- [ ] Complete Build Your Dream World with visible community building and resource decisions
+- [ ] Complete Time Travel Academy with eight destinations and a timeline
+- [ ] Integrate bilingual narration, Sparky, difficulty levels, rewards and parent progress
+- [ ] Verify full game flows and phone, tablet and desktop layouts

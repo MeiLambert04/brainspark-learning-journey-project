@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
 
-export function HelperChat({ name, grade }: { name: string; grade: string | null }) {
+export function HelperChat({ name, grade, context }: { name: string; grade: string | null; context?: string }) {
   const { t } = useProgress();
   const transport = useMemo(() => new DefaultChatTransport({ api: "/api/chat", body: { grade } }), [grade]);
   const { messages, sendMessage, status, error, stop, setMessages } = useChat({ transport });
@@ -19,7 +19,7 @@ export function HelperChat({ name, grade }: { name: string; grade: string | null
   const send = () => {
     const v = text.trim();
     if (!v || busy) return;
-    sendMessage({ text: v });
+    sendMessage({ text: context ? `Adventure context: ${context}. Guide me step by step without giving away puzzle solutions. My question: ${v}` : v });
     setText("");
   };
 
@@ -37,8 +37,8 @@ export function HelperChat({ name, grade }: { name: string; grade: string | null
         {messages.length === 0 && (
           <p className="text-sm text-muted-foreground">
             {t({
-              en: "Ask me about a lesson. Your messages are sent to OpenAI. Please don't share personal information.",
-              es: "Pregúntame sobre una lección. Tus mensajes se envían a OpenAI. No compartas datos personales.",
+              en: "Ask me a question. Messages are sent to the AI service, not saved in your progress. Please don’t share personal information.",
+              es: "Hazme una pregunta. Los mensajes se envían al servicio de IA y no se guardan en tu progreso. No compartas información personal.",
             })}
           </p>
         )}

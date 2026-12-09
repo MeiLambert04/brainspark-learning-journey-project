@@ -3,6 +3,7 @@ import type { GradeId, L, Lang, StepId } from "@/content/types";
 import { bandForGrade } from "@/content/grades";
 import { getModule } from "@/content/modules";
 import { recordCompletion } from "./activity-portfolio";
+import type { AdventureId, AdventureSave } from "./sparkquest";
 
 /** Only show work that belongs to the chosen grade (e.g. hide Kindergarten lessons from Grade 1–12). */
 export function belongsToGrade(moduleId: string, grade: GradeId | null): boolean {
@@ -20,9 +21,10 @@ type State = {
   weeklyGoal: number;
   /** Best test score (percent) per exam id. */
   exams: Record<string, number>;
+  adventures: Partial<Record<AdventureId, AdventureSave>>;
 };
 
-const DEFAULT: State = { lang: "en", grade: null, modules: {}, activity: [], weeklyGoal: 5, exams: {} };
+const DEFAULT: State = { lang: "en", grade: null, modules: {}, activity: [], weeklyGoal: 5, exams: {}, adventures: {} };
 const KEY = "brainspark-v1";
 
 type Ctx = State & {
@@ -32,6 +34,7 @@ type Ctx = State & {
   completeStep: (moduleId: string, step: StepId, extra?: Partial<ModuleState>) => void;
   setWeeklyGoal: (n: number) => void;
   recordExam: (id: string, pct: number) => void;
+  saveAdventure: (id: AdventureId, patch: Partial<AdventureSave>) => void;
   reset: () => void;
   hydrated: boolean;
 };
@@ -88,6 +91,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         setGrade: (grade) => setState((s) => ({ ...s, grade })),
         setWeeklyGoal: (weeklyGoal) => setState((s) => ({ ...s, weeklyGoal })),
         completeStep,
+        saveAdventure: (id, patch) => setState((s) => ({ ...s, adventures: { ...s.adventures, [id]: { difficulty: "beginner", stage: 0, completed: false, data: {}, ...s.adventures[id], ...patch, updatedAt: new Date().toISOString() } } })),
         recordExam: (id, pct) => setState((s) => ({ ...s, exams: { ...s.exams, [id]: Math.max(pct, s.exams[id] ?? 0) } })),
         reset: () => setState((s) => ({ ...DEFAULT, lang: s.lang })),
       }}
