@@ -52,7 +52,7 @@ export const CATEGORIES: Category[] = [
     title: { en: "Creative Studio", es: "Estudio Creativo" }, line: { en: "Make something.", es: "Crea algo." },
     description: { en: "Drawing, music, stories and design projects.", es: "Dibujo, música, historias y diseño." },
     tone: { bg: "bg-cat-5", text: "text-cat-5", soft: "bg-cat-5/12" }, moduleIds: ["studio-art", "studio-stories", "studio-design", "studio-ai-art"],
-    upcoming: [{ en: "Drawing canvas", es: "Lienzo de dibujo" }, { en: "Beat lab", es: "Laboratorio de ritmos" }],
+    upcoming: [],
   },
   {
     slug: "innovation-lab", icon: "Cog", status: "live",
@@ -76,9 +76,9 @@ export const CATEGORIES: Category[] = [
     upcoming: [{ en: "My first job", es: "Mi primer trabajo" }, { en: "Plan a trip", es: "Planea un viaje" }],
   },
   {
-    slug: "project-gallery", icon: "Images", status: "soon",
-    title: { en: "Project Gallery", es: "Galería de Proyectos" }, line: { en: "Share creations.", es: "Comparte creaciones." },
-    description: { en: "A safe, moderated space to show what you made.", es: "Un espacio seguro y moderado para mostrar lo que creaste." },
+    slug: "project-gallery", icon: "Images", status: "live",
+    title: { en: "Project Gallery", es: "Galería de Proyectos" }, line: { en: "Save your creations.", es: "Guarda tus creaciones." },
+    description: { en: "Keep a private collection of your creative projects on this device.", es: "Guarda una colección privada de tus proyectos creativos en este dispositivo." },
     tone: { bg: "bg-cat-9", text: "text-cat-9", soft: "bg-cat-9/12" }, moduleIds: [],
     upcoming: [{ en: "Class showcases", es: "Exhibiciones de clase" }],
   },
